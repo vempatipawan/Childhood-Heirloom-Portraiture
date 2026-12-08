@@ -3,263 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Childhood Heirloom Portraiture | Heirloom Christmas cards of your child</title>
-<meta name="description" content="Pick a Christmas card design and send us your child's heirloom portrait, made on your phone. 25 cards at your door by December 14. Black Friday $99, regular $149.">
+<title>Childhood Heirloom Portraiture | Your child's heirloom portrait, from your photo</title>
+<meta name="description" content="Send Melanie a phone photo of your child. She makes it a white vignetted heirloom portrait, in color and in black and white, ready to frame. You see it before it's final.">
 <meta property="og:title" content="Childhood Heirloom Portraiture">
-<meta property="og:description" content="This year, your Christmas card is an heirloom. 25 cards of your child, at your door by December 14.">
-<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:description" content="The portrait is already in your phone. Send Melanie a photo of your child and she makes it an heirloom portrait you can frame.">
 <meta name="theme-color" content="#14213A">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Arizonia&family=Bodoni+Moda:opsz,wght@6..96,500&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Serif+Display&family=Great+Vibes&family=Gwendolyn:wght@700&family=Mr+Dafoe&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="store.css">
-<link rel="stylesheet" href="cards.css">
+<style>
+  .ast { color: var(--gold-text); font-size: 0.6em; font-weight: 500; }
+  .p-bar { display: block; background: var(--night); color: #fff; text-align: center; font-size: 0.92rem; padding: 10px 16px; text-decoration: none; line-height: 1.4; }
+  .p-bar b { font-weight: 500; color: var(--gold-lt); }
+  .p-nav { display: none; gap: 24px; font-size: 0.95rem; }
+  .p-nav a { text-decoration: none; color: var(--ink-soft); }
+  .p-nav a:hover { color: var(--ink); }
+  @media (min-width: 900px) { .p-nav { display: flex; } }
+  .p-hero { padding: 56px 22px 64px; background: linear-gradient(#fff, var(--sky)); }
+  .p-hero-grid { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 900px) { .p-hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
+  .p-lede { margin-top: 20px; font-size: 1.2rem; color: var(--ink-soft); max-width: 34em; }
+  .p-promise-line { margin-top: 16px; font-weight: 500; }
+  .p-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .p-founding { margin-top: 18px; font-size: 1rem; color: var(--ink-soft); }
+  .p-founding b { color: var(--ink); font-weight: 500; }
+  .p-frame { margin-inline: auto; width: min(340px, 86%); aspect-ratio: 4 / 5; border: 10px solid var(--gold); outline: 1px solid var(--gold-text); outline-offset: -16px; border-radius: 6px; background: radial-gradient(ellipse at center, #e9eef5 0%, #f6f8fb 52%, #ffffff 74%); display: grid; place-items: center; padding: 28px; text-align: center; box-shadow: var(--lift); }
+  .p-frame p { font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--ink-soft); }
+  .p-frame small { display: block; margin-top: 10px; font-family: var(--sans); font-size: 0.82rem; color: var(--gold-text); }
+  .p-steps { margin-top: 40px; display: grid; gap: 22px; }
+  @media (min-width: 900px) { .p-steps { grid-template-columns: repeat(3, 1fr); } }
+  .p-step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
+  .p-step .n { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold-text); }
+  .p-step h3 { margin-top: 8px; }
+  .p-step p { margin-top: 10px; color: var(--ink-soft); }
+  .p-list { margin: 36px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
+  .p-list li { padding: 20px 0; border-top: 1px solid var(--line); }
+  .p-list li:last-child { border-bottom: 1px solid var(--line); }
+  .p-list h3 { font-size: 1.45rem; }
+  .p-list p { margin-top: 6px; color: var(--ink-soft); }
+  .p-tag { display: inline-block; margin-top: 44px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-text); }
+  .p-promise { text-align: center; }
+  .p-promise h2 { color: #fff; }
+  .p-promise p { margin: 18px auto 0; max-width: 32em; color: #dfe6f1; font-size: 1.15rem; }
+  .p-promise .last { color: #fff; font-family: var(--serif); font-size: 1.7rem; line-height: 1.25; margin-top: 28px; }
+  .p-prices { margin-top: 36px; display: grid; gap: 14px; }
+  .p-price { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .p-price.now { border: 2px solid var(--gold); background: #fffdf7; }
+  .p-price .what { font-weight: 400; }
+  .p-price .what small { display: block; color: var(--ink-soft); font-size: 0.9rem; font-weight: 300; }
+  .p-price .amt { font-family: var(--serif); font-size: 2rem; font-weight: 600; white-space: nowrap; }
+  .p-oneprice { margin-top: 22px; font-weight: 500; text-align: center; }
+  .p-soon { margin-top: 14px; text-align: center; color: var(--ink-soft); font-size: 0.95rem; }
+  .p-else { margin-top: 28px; display: grid; gap: 0; }
+  .p-else div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .p-else div:last-child { border-bottom: 1px solid var(--line); }
+  .p-else span:last-child { font-weight: 500; white-space: nowrap; }
+  .p-faq { margin-top: 32px; }
+  .p-faq details { border-top: 1px solid var(--line); padding: 18px 0; }
+  .p-faq details:last-child { border-bottom: 1px solid var(--line); }
+  .p-faq summary { cursor: pointer; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.3; list-style: none; padding-right: 28px; position: relative; }
+  .p-faq summary::-webkit-details-marker { display: none; }
+  .p-faq summary::after { content: "+"; position: absolute; right: 0; top: -2px; color: var(--gold-text); font-family: var(--sans); font-weight: 300; font-size: 1.6rem; }
+  .p-faq details[open] summary::after { content: "\2212"; }
+  .p-faq p { margin-top: 10px; color: var(--ink-soft); }
+  .p-soonbox { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .p-soonbox p { margin-top: 8px; color: var(--ink-soft); }
+  .p-final { text-align: center; }
+  .p-final h2 { font-size: clamp(2.2rem, 7vw, 3.4rem); }
+  .p-foot { background: var(--night); color: #cdd6e4; padding: 44px 22px; text-align: center; font-size: 0.92rem; }
+  .p-foot .brand-script { font-size: 2.6rem; color: #fff; }
+  .p-foot p { margin-top: 10px; }
+  .p-foot a { color: #fff; }
+  .section, .band { padding: 64px 22px; }
+  @media (min-width: 900px) { .section, .band { padding: 88px 22px; } }
+</style>
 </head>
-<body class="has-bar">
-<a class="bar" href="pricing.html"><b>Black Friday:</b> 25 heirloom Christmas cards of your child, $99<sup class="ast">*</sup> through Cyber Monday, November 30. <span>See the offer</span></a>
+<body>
+<a class="p-bar" href="#price"><b>Founding Families:</b> your child's heirloom portrait, $99<sup class="ast">*</sup> for the first 10<sup class="ast">*</sup> families.</a>
 
 <header class="top" id="top">
-  <a class="brand" href="index.html" aria-label="Childhood Heirloom Portraiture, home">
+  <a class="brand" href="#top" aria-label="Childhood Heirloom Portraiture, home">
     <img class="brand-mark" src="assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-script">Heirloom</span><span class="brand-caps">Childhood · Portraiture</span></span>
   </a>
-  <nav class="nav" aria-label="Main">
-    <a href="cards.html">The cards</a>
-    <a href="pricing.html">Prices</a>
-    <a href="#made">How it’s made</a>
-    <a href="course.html">The course</a>
+  <nav class="p-nav" aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#get">What you get</a>
+    <a href="#promise">The promise</a>
+    <a href="#price">Price</a>
     <a href="#questions">Questions</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="cards.html">Start my cards</a>
+  <a class="btn btn-ink btn-small" href="#price">Start my portrait</a>
 </header>
 
 <main>
 
-<!-- 1. The offer leads -->
-<section class="ohero">
-  <div class="wrap ohero-grid">
+<section class="p-hero">
+  <div class="wrap p-hero-grid">
     <div>
-      <h1>This year, your Christmas card is <em>an heirloom.</em></h1>
-      <p class="lede">Pick a card, send us your child’s heirloom portrait made on your phone, and 25 cards come to your door by December 14<sup class="ast">*</sup>.</p>
-      <div class="ladder" data-bf-only>
-        <p class="ladder-row">Worth <s>over $700<sup class="ast">*</sup></s></p>
-        <p class="ladder-row">Regular price <s>$149<sup class="ast">*</sup></s></p>
-        <p class="ladder-now"><span class="big">$99<sup class="ast">*</sup></span><span class="lbl">Black Friday price</span></p>
+      <h1>The portrait is already <em>in your phone.</em></h1>
+      <p class="p-lede">Send me a photo of your child. I'll make it a white vignetted heirloom portrait, in color and in black and white, ready to frame.</p>
+      <p class="p-promise-line">You see it before it's final. Love it, or you don't pay.</p>
+      <div class="p-actions">
+        <a class="btn btn-ink btn-big" href="#price">Start my portrait</a>
+        <a href="#how">See how it works</a>
       </div>
-      <div class="ladder" data-regular-only hidden>
-        <p class="ladder-row">Worth <s>over $700<sup class="ast">*</sup></s></p>
-        <p class="ladder-now"><span class="big">$149<sup class="ast">*</sup></span></p>
+      <p class="p-founding"><b>Founding Families: $99<sup class="ast">*</sup></b> for the first 10<sup class="ast">*</sup>. Then $119<sup class="ast">*</sup>. Then $149<sup class="ast">*</sup>.</p>
+    </div>
+    <div class="p-frame" role="img" aria-label="A gold frame, waiting for the first family's portrait">
+      <p>The first family's before and after goes here.<small>Shown only with the parent's written yes.</small></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>How it <em>works</em></h2>
+    <div class="p-steps">
+      <div class="p-step">
+        <div class="n">1</div>
+        <h3>Send me your photos</h3>
+        <p>Up to five<sup class="ast">*</sup>. I'll pick the one that will make the best portrait. Not sure you have one? I'll show you how to take it at a window in two minutes.</p>
       </div>
-      <p class="deadline" data-bf-only>Through Cyber Monday, November 30<sup class="ast">*</sup></p>
-      <p class="places">50 founding sets<sup class="ast">*</sup>. <span data-left>50</span> left<sup class="ast">*</sup>.</p>
-      <div class="actions">
-        <a class="btn btn-ink btn-big" href="cards.html">Start my cards</a>
-        <a class="link-arrow" href="pricing.html">See everything in the set <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="p-step">
+        <div class="n">2</div>
+        <h3>I make your portrait</h3>
+        <p>Myself, by hand and by eye. The soft white vignette, the natural skin, the classic look. You'll have your proof within 7 days<sup class="ast">*</sup> of your photo.</p>
       </div>
-      <p class="mini-promise"><span>Love your portrait or your money back<sup class="ast">*</sup></span><span>At your door by December 14, or your money back<sup class="ast">*</sup></span></p>
-    </div>
-    <a class="fan" href="cards.html" aria-label="See all twelve card designs">
-      <div class="cd-box f1" data-design="black-white" data-side="front"></div>
-      <div class="cd-box f2" data-design="gilded-script" data-side="front"></div>
-      <div class="cd-box f3" data-design="evergreen" data-side="gma"></div>
-    </a>
-  </div>
-</section>
-
-<!-- 2. The twelve designs -->
-<section class="section band-sky" id="designs">
-  <div class="wrap">
-    <h2 class="center">Twelve designs. Your child on every one.</h2>
-    <p class="sub center">Add your portrait on the cards page and all twelve redraw with your own child. It stays on your phone; nothing is uploaded.</p>
-    <div class="grid-cards" style="margin-top:34px">
-      <a class="tile" href="card.html?d=left-edge"><span class="shade"><span class="cd-box" data-design="left-edge" data-side="front"></span></span><h3>The Left Edge</h3></a>
-      <a class="tile" href="card.html?d=joy"><span class="shade"><span class="cd-box" data-design="joy" data-side="front"></span></span><h3>Joy</h3></a>
-      <a class="tile" href="card.html?d=scalloped"><span class="shade"><span class="cd-box" data-design="scalloped" data-side="front"></span></span><h3>The Scalloped Edge</h3></a>
-      <a class="tile" href="card.html?d=halo"><span class="shade"><span class="cd-box" data-design="halo" data-side="front"></span></span><h3>The Halo</h3></a>
-    </div>
-    <p class="center more"><a class="btn btn-ink" href="cards.html">See all twelve, with your child</a></p>
-  </div>
-</section>
-
-<!-- 3. Grandma's card -->
-<section class="section">
-  <div class="wrap two">
-    <figure style="margin:0"><img class="scene" src="assets/img/scene-mantel.jpg" alt="A mantel at Christmas with a framed heirloom portrait of a little girl and two of her cards standing beside it, one with Mimi written across it" loading="lazy" width="1600" height="908"></figure>
-    <div>
-      <h2>And one card just for Grandma.</h2>
-      <p class="sub">Every set has a card made for her, with the name your children call her across the front: Grandma, Mimi, Nana, Grandma &amp; Grandad. We mail it straight to her<sup class="ast">*</sup>.</p>
-      <p class="sub">And every set comes with Grandma’s 8&nbsp;x&nbsp;10, ready to print for her mantel<sup class="ast">*</sup>.</p>
-      <p class="more"><a class="btn btn-line" href="cards.html">See Grandma’s card on each design</a></p>
-    </div>
-  </div>
-</section>
-
-<!-- 4. How it works -->
-<section class="section band-sky" id="how">
-  <div class="wrap">
-    <h2 class="center">You choose. We make it.</h2>
-    <ol class="howto">
-      <li><strong>Order by Monday, November 30<sup class="ast">*</sup>.</strong><span>The founding price and both bonuses.</span></li>
-      <li><strong>Make your portrait.</strong><span>About an evening, on your phone. The lessons and the app are waiting the minute you order.</span></li>
-      <li><strong>Pick your design and send us your portrait by Friday, December 4<sup class="ast">*</sup>.</strong><span>We make your card and send you a picture of it. Nothing prints until you say yes.</span></li>
-      <li><strong>Cards at your door by Monday, December 14<sup class="ast">*</sup>.</strong><span>Ready to sign and mail. The Post Office asks for Christmas cards to be mailed by Thursday, December 17.</span></li>
-    </ol>
-    <p class="center more"><a class="btn btn-ink" href="cards.html">Start my cards</a></p>
-  </div>
-</section>
-
-<!-- 5. How the portrait is made -->
-<section class="band" id="made">
-  <div class="wrap made-grid">
-    <div>
-      <h2>It starts with a photo on your phone.</h2>
-      <p class="sub">Your set comes with a short course and an app. The course shows you how to take the photo. The app turns it into the classic Southern white vignette portrait, and that portrait becomes your cards.</p>
-      <p class="sub">Drag the line to see a candid become a portrait.</p>
-      <p class="more"><a class="btn btn-line" href="pricing.html">See everything in the set</a></p>
-    </div>
-    <div>
-      <div class="compare" id="compare" style="--pos:50%">
-        <img class="compare-img" src="assets/img/hero-after.jpg" alt="The finished heirloom portrait: a little girl in a pink smocked dress on a soft white vignette" width="800" height="1000">
-        <div class="compare-before">
-          <img class="compare-img" src="assets/img/hero-before.jpg" alt="The candid phone photo it started from: the same girl on a sofa with her mother" width="800" height="1000">
-        </div>
-        <span class="tag tag-before">Before</span>
-        <span class="tag tag-after">After</span>
-        <div class="compare-line" aria-hidden="true"><span class="compare-knob"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-        <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the photo before and after">
+      <div class="p-step">
+        <div class="n">3</div>
+        <h3>You see it, then it's yours</h3>
+        <p>Tell me you love it and I send the full files, in color and in black and white, sized for an 8 x 10<sup class="ast">*</sup>. Want something changed? I'll change it.</p>
       </div>
-      <p class="caption">Drag to compare</p>
     </div>
   </div>
 </section>
 
-<!-- 6. The app -->
-<section class="band band-night" id="app">
-  <div class="wrap">
-    <h2 class="center on-dark">Three taps from phone photo to portrait</h2>
-    <div class="phones">
-      <figure class="phone-card">
-        <div class="phone"><img src="assets/img/screen-cutout.jpg" alt="The app's cutout step: the child is selected and outlined" loading="lazy" width="620" height="1342"></div>
-        <figcaption><strong><span class="num">1</span> Tap your child.</strong> Everyone else is gone, and the background with them.</figcaption>
-      </figure>
-      <figure class="phone-card">
-        <div class="phone"><img src="assets/img/screen-wardrobe.jpg" alt="The app's wardrobe step with heirloom outfits and bows" loading="lazy" width="620" height="1342"></div>
-        <figcaption><strong><span class="num">2</span> Dress them in heirloom outfits.</strong> For girls and for boys, with the bows.</figcaption>
-      </figure>
-      <figure class="phone-card">
-        <div class="phone"><img src="assets/img/screen-vignette.jpg" alt="The app's vignette step with an oval fade around the child" loading="lazy" width="620" height="1342"></div>
-        <figcaption><strong><span class="num">3</span> The soft white vignette.</strong> Oval fades and the Soft Halo, done for you.</figcaption>
-      </figure>
-      <figure class="phone-card finished">
-        <div class="finished-frame"><img src="assets/img/portrait-1.jpg" alt="The finished heirloom portrait of a little girl with a white bow" loading="lazy" width="640" height="800"></div>
-        <figcaption><strong>And there she is.</strong> In color and in black and white, ready for your cards.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 7. What arrives -->
-<section class="section" id="set">
-  <div class="wrap two">
-    <div>
-      <h2>Everything in the Card Set</h2>
-      <ul class="stack stack-plain" style="margin-top:22px">
-        <li><h3>Your child’s heirloom portrait</h3><span class="worth">$300<sup class="ast">*</sup></span></li>
-        <li><h3>25 cards with envelopes, at your door</h3><span class="worth">$84<sup class="ast">*</sup></span></li>
-        <li><h3>A card for Grandma, mailed to her</h3><span class="worth">$9<sup class="ast">*</sup></span></li>
-        <li><h3>The mini course</h3><span class="worth">$65<sup class="ast">*</sup></span></li>
-        <li><h3>The app and 100 AI credits</h3><span class="worth">$17.99<sup class="ast">*</sup></span></li>
-        <li><h3>Grandma’s 8&nbsp;x&nbsp;10, ready to print</h3><span class="worth">$95<sup class="ast">*</sup></span></li>
-        <li><h3>The Wiggly Child Cheat Sheet</h3><span class="worth">$19<sup class="ast">*</sup></span></li>
-        <li><h3>Mel’s Eye and the January thank-you card, first 50</h3><span class="worth">$125<sup class="ast">*</sup></span></li>
-      </ul>
-      <p class="ladder-row" style="margin-top:20px">Worth <s>over $700<sup class="ast">*</sup></s> &nbsp; Regular <s>$149<sup class="ast">*</sup></s></p>
-      <p class="ladder-now"><span class="big">$99<sup class="ast">*</sup></span><span class="lbl">Black Friday price</span></p>
-      <p class="actions"><a class="btn btn-ink btn-big" href="cards.html">Start my cards</a><a class="link-arrow" href="pricing.html#compare">Compare all four <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-    </div>
-    <figure style="margin:0"><img class="scene" src="assets/img/scene-set.jpg" alt="The Card Set laid out: a stack of portrait cards, envelopes, Grandma's card and a back" loading="lazy" width="1600" height="1122"></figure>
-  </div>
-</section>
-
-<!-- 8. Two promises -->
-<section class="section band-sky">
-  <div class="wrap">
-    <h2 class="center">Two promises</h2>
-    <div class="seals">
-      <article class="seal">
-        <span class="seal-badge" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
-        <div><h3>The Portrait Promise</h3><p>If you don’t love your portrait, we help you fix it. If you still don’t, write within 14 days<sup class="ast">*</sup> and we refund every dollar, before anything is printed<sup class="ast">*</sup>.</p></div>
-      </article>
-      <article class="seal">
-        <span class="seal-badge" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M4 9.5h16M9 3v4M15 3v4M9 14l2 2 4-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div><h3>The In-Time Promise</h3><p>Send your portrait by Friday, December 4<sup class="ast">*</sup>, and your cards are at your door by Monday, December 14<sup class="ast">*</sup>. If they come after December 18<sup class="ast">*</sup>, your money comes back and the cards are yours to keep<sup class="ast">*</sup>.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 9. From Mel -->
-<section class="section" id="mel">
-  <div class="wrap mel-grid">
-    <div class="mel-photo" aria-hidden="true"><span>Mel’s photograph<sup class="ast">*</sup></span></div>
-    <div>
-      <p class="script-accent left">Hi moms!</p>
-      <p class="letter">We are so excited you are here! Creating gorgeous children’s heirloom white vignetted portraiture could not be easier than with our 4 module course and our editing app, Childhood Heirloom Portraiture.</p>
-      <p class="letter">That’s precisely why we developed this course and our editing app: to provide you with a simple, affordable way to document the wonderful life you’re curating for your family. Preserving the cherubic smiles of your little ones in gorgeous heirloom portraits that you will cherish for years to come, and all at a fraction of the investment of both time and money!</p>
-      <p class="sign">Mel</p>
-    </div>
-  </div>
-</section>
-
-<!-- 10. Questions -->
-<section class="section band-sky" id="questions">
+<section class="band band-sky" id="get">
   <div class="wrap narrow">
-    <h2 class="center">Good to know</h2>
-    <div class="faq">
-      <details><summary>Will my cards come in time?</summary><p>Yes, if your finished portrait reaches us by Friday, December 4<sup class="ast">*</sup>. Your cards arrive by Monday, December 14<sup class="ast">*</sup>. If anything will be late we tell you first, and you choose a refund or New Year cards<sup class="ast">*</sup>.</p></details>
-      <details><summary>Do I have to design the card?</summary><p>No. You pick one of our twelve designs, send us your portrait and your child’s name, and we make the card. We send you a picture of it, and nothing prints until you say yes.</p></details>
-      <details><summary>I’ve never made a portrait. What if mine isn’t good enough?</summary><p>That is what the course is for, and it is short. If you are one of the first 50, Mel looks at yours herself before it prints<sup class="ast">*</sup>. And if you don’t love it, you get your money back before anything is printed<sup class="ast">*</sup>.</p></details>
-      <details><summary>What happens to my child’s photo?</summary><p>When you add a portrait on our card pages, it stays in your own browser. The finished portrait you send us for your cards goes to us and to the printer, and nowhere else<sup class="ast">*</sup>. We delete our copy 14 days after your cards arrive<sup class="ast">*</sup>.</p></details>
-      <details><summary>Does it work for boys?</summary><p>Yes. There are heirloom outfits for boys and for girls, and every design works for both.</p></details>
+    <h2>What you <em>get</em></h2>
+    <ul class="p-list">
+      <li><h3>Your child's heirloom portrait, made by me</h3><p>Color and black and white. Both are yours to print as often as you like.</p></li>
+      <li><h3>I choose the photo</h3><p>Send up to five<sup class="ast">*</sup>. Picking the right one is half the portrait.</p></li>
+      <li><h3>Your proof first</h3><p>You see it before it's final. One round of changes<sup class="ast">*</sup> is included.</p></li>
+      <li><h3>My print and card guide</h3><p>How to print it and frame it. How to turn it into your Christmas cards in a day. Which card designs suit an heirloom portrait, and what to write inside.</p></li>
+    </ul>
+
+    <span class="p-tag">For Founding Families</span>
+    <ul class="p-list" style="margin-top:14px">
+      <li><h3>A copy for each grandmother</h3><p>The same portrait as a 5 x 7 card with her name on it<sup class="ast">*</sup>. Lolly, Gammie, Mimi, whatever your children call her.</p></li>
+      <li><h3>My mini course and my app, at no charge</h3><p>Yours when the App Store opens it<sup class="ast">*</sup>. So you can make the next one yourself.</p></li>
+      <li><h3>A seat at Founding Families' Portrait Night</h3><p>One live hour with me<sup class="ast">*</sup>. Bring a photo, finish a portrait.</p></li>
+      <li><h3>You hear first</h3><p>If I open places for Easter and Mother's Day<sup class="ast">*</sup>, Founding Families hear before anyone else.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-night p-promise" id="promise">
+  <div class="wrap narrow">
+    <h2>The Love-It Promise</h2>
+    <p>You see your portrait before it's final. If you don't love it, I'll rework it. If you still don't love it, I'll send back every dollar.</p>
+    <p>And if none of your photos will make a portrait I'd frame, I'll tell you before I start, and send your money back.</p>
+    <p class="last">You never pay for a portrait you wouldn't frame.</p>
+  </div>
+</section>
+
+<section class="section" id="price">
+  <div class="wrap narrow">
+    <h2 class="center">One <em>price</em></h2>
+    <div class="p-prices">
+      <div class="p-price now"><span class="what">Founding Families<small>The first 10<sup class="ast">*</sup> families, with every Founding gift above</small></span><span class="amt">$99<sup class="ast">*</sup></span></div>
+      <div class="p-price"><span class="what">The next 10<sup class="ast">*</sup> families</span><span class="amt">$119<sup class="ast">*</sup></span></div>
+      <div class="p-price"><span class="what">After that</span><span class="amt">$149<sup class="ast">*</sup></span></div>
+      <div class="p-price"><span class="what">A brother or sister<small>In the same order, at the Founding price</small></span><span class="amt">$79<sup class="ast">*</sup></span></div>
     </div>
-    <p class="center more"><a class="link-arrow" href="pricing.html#questions">All the questions <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    <p class="p-oneprice">No sitting fee, no second bill, no charge per file.</p>
+    <div class="p-actions" style="justify-content:center">
+      <a class="btn btn-ink btn-big" href="#price" aria-disabled="true">Start my portrait</a>
+    </div>
+    <p class="p-soon">Ordering opens soon. It comes by email, so the post can't make it late.</p>
+
+    <h3 style="margin-top:56px" class="center">What it costs elsewhere</h3>
+    <div class="p-else">
+      <div><span>A studio heirloom sitting fee, before you buy a single file</span><span>$175 to $500</span></div>
+      <div><span>One extra digital file at a studio</span><span>$100</span></div>
+      <div><span>One matted 5 x 7</span><span>$95</span></div>
+    </div>
+    <p class="small" style="margin-top:12px">Published prices from portrait studios in Texas, Tennessee, Virginia and Oklahoma<sup class="ast">*</sup>.</p>
+  </div>
+</section>
+
+<section class="band band-blush">
+  <div class="wrap narrow">
+    <h2>Is my child's photo <em>safe?</em></h2>
+    <p class="sub">Your photos come to me, in a mailbox only I open. I use them for one thing: your portrait. I never show a child's portrait without the parent's written yes. I delete my copies 14 days<sup class="ast">*</sup> after your portrait is delivered.</p>
+    <p class="sub">I finish your portrait in my own app. A few of its tools use an AI service (OpenAI), which may keep an image for up to 30 days. Tell me on your order if you'd rather I finish yours without them<sup class="ast">*</sup>.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap center">
-    <h2>Your child, on 25 Christmas cards, by December 14<sup class="ast">*</sup>.</h2>
-    <p class="ladder-row" style="justify-content:center;margin-top:18px">Regular <s>$149<sup class="ast">*</sup></s></p>
-    <p class="price"><span class="price-now">$99<sup class="ast">*</sup></span></p>
-    <p class="buy-note">through Cyber Monday. <span data-left>50</span> of 50 founding sets left<sup class="ast">*</sup>.</p>
-    <a class="btn btn-ink btn-big" href="cards.html">Start my cards</a>
+  <div class="wrap narrow">
+    <h2>I'm <em>Melanie</em></h2>
+    <p class="sub">I make heirloom portraits of children in Charleston, South Carolina<sup class="ast">*</sup>. White vignette, natural skin, a sweet white or pastel outfit. The kind your mother hung in the hallway.</p>
+    <p class="sub">In the South, you grow up with portraits in the hallway. One of you at three. One of your brother at four. Your mother kept them, and one day they're yours.</p>
+    <p class="sub">I built Childhood Heirloom Portraiture so a family doesn't need a studio to have one.</p>
+  </div>
+</section>
+
+<section class="band band-sky" id="questions">
+  <div class="wrap narrow">
+    <h2>Questions</h2>
+    <div class="p-faq">
+      <details><summary>What kind of photo do I need?</summary><p>A clear one, in soft light, where I can see her face. From the elbows up is ideal. Send me up to five<sup class="ast">*</sup> and I'll choose. If none will do, I'll tell you exactly what to retake.</p></details>
+      <details><summary>What if I don't like it?</summary><p>I'll rework it first, or start again from another photo. If you still don't love it, I send back every dollar.</p></details>
+      <details><summary>How long does it take?</summary><p>Your proof within 7 days<sup class="ast">*</sup> of your photo.</p></details>
+      <details><summary>How do I print it?</summary><p>My guide is one page, and it comes with my print release in case the photo counter asks. Print it near home, or order from the lab I use<sup class="ast">*</sup>.</p></details>
+      <details><summary>Can I use it for my Christmas cards?</summary><p>Yes, and it makes a lovely one. Upload the file to a photo card maker and choose a plain white design that leaves room around her. My guide shows you how.</p></details>
+      <details><summary>Can it be a gift?</summary><p>Yes. You get an announcement to print and wrap. The portrait is made when the photo arrives. Until a photo is sent, you can have your money back.</p></details>
+      <details><summary>Do you use AI?</summary><p>I make every portrait myself, with the app I built for mothers. A few of its tools use an AI service, for things like widening a tight frame. Your child's face, skin and hair stay your child's. That is my first rule, and it's why I check every portrait by eye before you see it. If you'd rather I use none on your photo, tell me and I won't<sup class="ast">*</sup>.</p></details>
+      <details><summary>Will you show my child's portrait to anyone?</summary><p>Never without your written yes.</p></details>
+      <details><summary>Is this the app?</summary><p>No. I make this one for you. The app is for making the next one yourself, and Founding Families get it at no charge when it opens.</p></details>
+    </div>
+
+    <div class="p-soonbox">
+      <h3>Coming soon: the app</h3>
+      <p>Make your own heirloom portraits on your phone. Coming to the App Store.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section p-final">
+  <div class="wrap narrow">
+    <h2>They are only this little <em>once.</em></h2>
+    <div class="p-actions" style="justify-content:center">
+      <a class="btn btn-ink btn-big" href="#price">Start my portrait</a>
+    </div>
   </div>
 </section>
 
 </main>
 
-<div class="buybar" role="region" aria-label="Order">
-  <div class="buybar-p"><strong>25 heirloom Christmas cards</strong><span><s>$149<sup class="ast">*</sup></s> $99<sup class="ast">*</sup> through Nov 30</span></div>
-  <a class="btn btn-ink" href="pricing.html">See the offer</a>
-</div>
-
-<footer class="foot">
-  <div class="wrap foot-grid">
-    <div><span class="brand-script on-dark">Heirloom</span><p class="foot-name">Childhood Heirloom Portraiture</p></div>
-    <nav aria-label="Footer"><a href="cards.html">The cards</a><a href="pricing.html">Prices</a><a href="course.html">The course</a><a href="christmas.html">Christmas</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
-  </div>
-  <p class="foot-note">* Sample wording or figure, shown for approval. Not final.</p>
-  <p class="credit">Room photographs: Nathan Fertig and Annie Spratt (CC0, via Wikimedia Commons).</p>
-  <p class="foot-small">© 2026 Childhood Heirloom Portraiture</p>
+<footer class="p-foot">
+  <span class="brand-script">Heirloom</span>
+  <p>Childhood Heirloom Portraiture</p>
+  <p>Photographers: my full heirloom portrait course is coming.</p>
+  <p>* Sample wording or figure, shown for approval. Not final.</p>
+  <p>© 2026 Childhood Heirloom Portraiture</p>
 </footer>
-<script src="store-config.js"></script>
-<script src="store.js"></script>
-<script src="cards.js"></script>
-<script>CHPCards.drawAll();</script>
-<script src="script.js"></script>
 </body>
 </html>
