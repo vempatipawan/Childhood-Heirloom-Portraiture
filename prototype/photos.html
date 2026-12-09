@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send your photos | Childhood Heirloom Portraiture (prototype)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
+
+<header class="top" id="top">
+  <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+    <span class="pt-mark" aria-hidden="true"></span>
+    <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+  </a>
+  <nav class="p-nav" aria-label="Main">
+    <a href="order.html">Order</a>
+    <a href="window.html">The window photo</a>
+    <a href="gift.html">Give a portrait</a>
+    <a href="course.html">Mini course</a>
+    <a href="my-order.html">My order</a>
+  </nav>
+  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+</header>
+
+<main class="pt-main">
+  <div class="wrap">
+    <div class="pt-head">
+      <h1>Thank you. Now the <em>fun part.</em></h1>
+      <p class="p-lede">I can't wait to see your little one. Send me up to five<sup class="ast">*</sup> photos and I'll choose the one that will make the best portrait.</p>
+    </div>
+
+    <div class="pt-two">
+      <div>
+        <label class="pt-drop" id="drop" for="files">
+          <h2>Add your photos</h2>
+          <p>Up to five<sup class="ast">*</sup>. Phone photos are perfect.</p>
+          <span class="btn btn-line">Choose photos</span>
+          <input id="files" type="file" accept="image/*" multiple>
+        </label>
+
+        <ul class="pt-tiles" id="tiles" aria-label="Photos you have added"></ul>
+        <p class="pt-count-line" id="count" aria-live="polite">No photos added yet.</p>
+        <p class="pt-say" id="say" role="status" hidden></p>
+
+        <div class="pt-actions">
+          <a class="btn btn-ink btn-big" id="send" href="my-order.html?state=photos">Send my photos</a>
+        </div>
+        <p class="pt-hint">Your proof comes within 5 days<sup class="ast">*</sup> of your photos.</p>
+
+        <p class="pt-proto" style="margin-top:28px"><b>Prototype.</b> A file you choose here goes nowhere and is not shown, only its name. <button type="button" class="pt-textbtn" id="sample-files" style="font-size:inherit">Add three sample file names</button></p>
+      </div>
+
+      <aside aria-labelledby="guide-h">
+        <h2 id="guide-h">The window photo</h2>
+        <p class="sub">Not sure you have one? Take it at a window. It takes two minutes.</p>
+        <ol class="pt-guide">
+          <li><span class="n">1</span><p>Turn your little one at a 45-degree angle to a well-lit window, about an arm's length away.</p></li>
+          <li><span class="n">2</span><p>Turn off the lamps and overhead lights.</p></li>
+          <li><span class="n">3</span><p>Hold your phone at eye level or just slightly above.</p></li>
+        </ol>
+        <p class="sub">A good photo is a clear one, in soft light, where I can see your little one's face. From the elbows up is ideal.</p>
+        <p class="sub"><a class="pt-link" href="window.html">Read the two-minute window lesson</a></p>
+      </aside>
+    </div>
+
+    <div class="pt-proto pt-proto-end">
+      <span><b>Prototype.</b> Next: <a href="my-order.html?state=photos">her order page</a>, with the photos in.</span>
+      <a href="index.html">All pages</a>
+    </div>
+  </div>
+</main>
+
+<footer class="p-foot">
+  <span class="brand-script">Heirloom</span>
+  <p>Childhood Heirloom Portraiture</p>
+  <p>Photographers: my full heirloom portrait course is coming.</p>
+  <p>* Sample wording or figure, shown for approval. Not final.</p>
+  <p>© 2026 Childhood Heirloom Portraiture</p>
+</footer>
+<script src="proto.js"></script>
+</body>
+</html>

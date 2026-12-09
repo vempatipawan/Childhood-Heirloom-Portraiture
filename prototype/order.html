@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start your portrait | Childhood Heirloom Portraiture (prototype)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
+
+<header class="top" id="top">
+  <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+    <span class="pt-mark" aria-hidden="true"></span>
+    <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+  </a>
+  <nav class="p-nav" aria-label="Main">
+    <a href="order.html" aria-current="page">Order</a>
+    <a href="window.html">The window photo</a>
+    <a href="gift.html">Give a portrait</a>
+    <a href="course.html">Mini course</a>
+    <a href="my-order.html">My order</a>
+  </nav>
+  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+</header>
+
+<main class="pt-main">
+  <div class="wrap">
+    <div class="pt-head">
+      <h1>Let's start your <em>portrait</em></h1>
+      <p class="p-lede">One short form. Then you send me your photos.</p>
+      <p class="p-founding"><b>Founding Families: $129<sup class="ast">*</sup></b> for the first 10<sup class="ast">*</sup>.</p>
+    </div>
+
+    <form class="pt-order-grid" id="order" action="photos.html" novalidate>
+      <div>
+
+        <div class="pt-group">
+          <h2 class="pt-q">About you</h2>
+          <div class="pt-fields two">
+            <div class="pt-field">
+              <label for="name">Your name</label>
+              <input class="pt-input" id="name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="pt-field">
+              <label for="email">Your email</label>
+              <input class="pt-input" id="email" name="email" type="email" autocomplete="email" inputmode="email">
+            </div>
+          </div>
+          <p class="pt-hint">Your proof and your files come to this address.</p>
+        </div>
+
+        <div class="pt-group">
+          <h2 class="pt-q" id="q-gift">Is it a gift?</h2>
+          <div class="pt-seg" role="radiogroup" aria-labelledby="q-gift">
+            <label><input type="radio" name="gift" value="no" checked><span>No</span></label>
+            <label><input type="radio" name="gift" value="yes"><span>Yes</span></label>
+          </div>
+          <p class="pt-hint" id="gift-note" hidden>How lovely. You get an announcement to print and wrap, and she sends me her photos whenever she likes. <a class="pt-link" href="gift.html">See how the gift works</a></p>
+        </div>
+
+        <div class="pt-group">
+          <h2 class="pt-q" id="q-kids">How many children?</h2>
+          <p class="pt-hint">Each child has a portrait of their own. A brother or sister in the same order is $99<sup class="ast">*</sup>.</p>
+          <div class="pt-count" role="group" aria-labelledby="q-kids">
+            <button type="button" id="kids-minus" aria-label="One fewer" disabled>&minus;</button>
+            <output id="kids" aria-live="polite">1</output>
+            <button type="button" id="kids-plus" aria-label="One more">+</button>
+          </div>
+        </div>
+
+        <div class="pt-group">
+          <h2 class="pt-q">Would you like it printed?</h2>
+          <label class="pt-tick">
+            <input type="checkbox" id="add-print">
+            <span class="what">Add a print from my own lab<small>Shipped to your door</small></span>
+            <span class="amt">$89<sup class="ast">*</sup></span>
+          </label>
+          <div class="pt-reveal" id="print-address" hidden>
+            <p class="pt-hint">Where should it go?</p>
+            <div class="pt-fields">
+              <div class="pt-field">
+                <label for="ship-name">Name</label>
+                <input class="pt-input" id="ship-name" type="text" autocomplete="shipping name">
+              </div>
+              <div class="pt-field">
+                <label for="ship-street">Street address</label>
+                <input class="pt-input" id="ship-street" type="text" autocomplete="shipping address-line1">
+              </div>
+            </div>
+            <div class="pt-fields three">
+              <div class="pt-field">
+                <label for="ship-city">City</label>
+                <input class="pt-input" id="ship-city" type="text" autocomplete="shipping address-level2">
+              </div>
+              <div class="pt-field">
+                <label for="ship-state">State</label>
+                <input class="pt-input" id="ship-state" type="text" autocomplete="shipping address-level1">
+              </div>
+              <div class="pt-field">
+                <label for="ship-zip">ZIP</label>
+                <input class="pt-input" id="ship-zip" type="text" inputmode="numeric" autocomplete="shipping postal-code">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-group">
+          <h2 class="pt-q">For Christmas</h2>
+          <label class="pt-tick">
+            <input type="checkbox" id="add-frame">
+            <span class="what">Add a Christmas frame<small>Your portrait set in one of my three<sup class="ast">*</sup> Christmas frames, ready to print</small></span>
+            <span class="amt">$20<sup class="ast">*</sup></span>
+          </label>
+          <div class="pt-reveal" id="frame-choices" hidden>
+            <p class="pt-hint" id="q-frame">Which one would you like?</p>
+            <div class="pt-frames pt-reveal" role="radiogroup" aria-labelledby="q-frame">
+              <label class="pt-frame-opt">
+                <input type="radio" name="frame" value="Holly wreath" checked>
+                <span class="pt-thumb"><span class="pt-fr pt-fr-wreath"></span></span>
+                <span class="pt-frame-name">Holly wreath</span>
+              </label>
+              <label class="pt-frame-opt">
+                <input type="radio" name="frame" value="Red holly oval">
+                <span class="pt-thumb"><span class="pt-fr pt-fr-oval"></span></span>
+                <span class="pt-frame-name">Red holly oval</span>
+              </label>
+              <label class="pt-frame-opt">
+                <input type="radio" name="frame" value="Blue scalloped">
+                <span class="pt-thumb"><span class="pt-fr pt-fr-scallop"></span></span>
+                <span class="pt-frame-name">Blue scalloped</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-group">
+          <span class="p-tag">For Founding Families</span>
+          <h2 class="pt-q">A copy for each grandmother</h2>
+          <p class="pt-hint">Tell me what your children call each grandmother. Lolly, Fancy, Gammie, whatever it is. Each one gets her own copy with her name on it<sup class="ast">*</sup>.</p>
+          <div class="pt-fields two" id="grans">
+            <div class="pt-field">
+              <label for="gran-1">First grandmother</label>
+              <input class="pt-input" id="gran-1" type="text">
+            </div>
+            <div class="pt-field">
+              <label for="gran-2">Second grandmother</label>
+              <input class="pt-input" id="gran-2" type="text">
+            </div>
+            <div class="pt-field" hidden>
+              <label for="gran-3">Third grandmother</label>
+              <input class="pt-input" id="gran-3" type="text">
+            </div>
+            <div class="pt-field" hidden>
+              <label for="gran-4">Fourth grandmother</label>
+              <input class="pt-input" id="gran-4" type="text">
+            </div>
+          </div>
+          <p class="pt-hint"><button type="button" class="pt-textbtn" id="gran-add">Add another name</button> <span id="gran-max">Up to four<sup class="ast">*</sup>.</span></p>
+        </div>
+
+        <div class="pt-group" id="parent-group">
+          <h2 class="pt-q" id="q-parent">Are you this child's parent?</h2>
+          <div class="pt-seg" role="radiogroup" aria-labelledby="q-parent">
+            <label><input type="radio" name="parent" value="yes" checked><span>Yes</span></label>
+            <label><input type="radio" name="parent" value="no"><span>No</span></label>
+          </div>
+          <label class="pt-tick plain" id="parent-line" hidden>
+            <input type="checkbox">
+            <span class="what">This child's parent is happy for me to send the photo.</span>
+          </label>
+        </div>
+
+        <div class="pt-group">
+          <label class="pt-tick plain" style="margin-top:0">
+            <input type="checkbox" id="no-ai">
+            <span class="what">A few of my finishing tools use an AI service. Tick here if you'd rather I finish yours without them.<sup class="ast">*</sup></span>
+          </label>
+        </div>
+
+        <div class="pt-group">
+          <h2 class="pt-q">Do you have a code?</h2>
+          <div class="pt-fields two">
+            <div class="pt-field">
+              <label for="code">A Friend Card or a creator's code</label>
+              <input class="pt-input" id="code" type="text" autocapitalize="characters" autocomplete="off">
+            </div>
+          </div>
+          <p class="pt-hint">One code for each order.</p>
+        </div>
+
+      </div>
+
+      <aside class="pt-sum" id="summary" aria-label="Your order">
+        <h2>Your order</h2>
+        <div class="pt-lines">
+          <div><span>Your child's heirloom portrait</span><span>$129<sup class="ast">*</sup></span></div>
+          <div data-line="sibling" hidden><span data-sibling-label>A brother or sister</span><span>$<span data-sibling-amt>99</span><sup class="ast">*</sup></span></div>
+          <div data-line="print" hidden><span>A print from my own lab</span><span>$89<sup class="ast">*</sup></span></div>
+          <div data-line="frame" hidden><span>Christmas frame: <span data-frame-name>Holly wreath</span></span><span>$20<sup class="ast">*</sup></span></div>
+        </div>
+        <div class="pt-total"><span>Total</span><span class="amt">$<span data-total>129</span><sup class="ast">*</sup></span></div>
+        <p class="pt-promise">You see your portrait before it's final. If you don't love it, I'll redo it until you do.</p>
+        <a class="btn btn-ink btn-wide" id="pay" href="photos.html">Continue to payment</a>
+        <p class="pt-safety">Your photos come only to me and are used only for your portrait. I never show a child's portrait without the parent's written yes.</p>
+      </aside>
+    </form>
+
+    <div class="pt-proto pt-proto-end">
+      <span><b>Prototype.</b> The button skips the payment page and goes to <a href="photos.html">sending the photos</a>. With "It's a gift" on Yes, it goes to <a href="gift.html">the gift page</a>.</span>
+      <a href="index.html">All pages</a>
+    </div>
+  </div>
+</main>
+
+<div class="pt-totalbar" id="totalbar" aria-hidden="true"><span>Your total</span><span class="amt">$<span data-total>129</span><sup class="ast">*</sup></span></div>
+
+<footer class="p-foot">
+  <span class="brand-script">Heirloom</span>
+  <p>Childhood Heirloom Portraiture</p>
+  <p>Photographers: my full heirloom portrait course is coming.</p>
+  <p>* Sample wording or figure, shown for approval. Not final.</p>
+  <p>© 2026 Childhood Heirloom Portraiture</p>
+</footer>
+<script src="proto.js"></script>
+</body>
+</html>

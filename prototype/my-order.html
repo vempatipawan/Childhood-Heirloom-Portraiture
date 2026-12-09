@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your portrait | Childhood Heirloom Portraiture (prototype)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
+
+<header class="top" id="top">
+  <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+    <span class="pt-mark" aria-hidden="true"></span>
+    <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+  </a>
+  <nav class="p-nav" aria-label="Main">
+    <a href="order.html">Order</a>
+    <a href="window.html">The window photo</a>
+    <a href="gift.html">Give a portrait</a>
+    <a href="course.html">Mini course</a>
+    <a href="my-order.html" aria-current="page">My order</a>
+  </nav>
+  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+</header>
+
+<main class="pt-main">
+  <div class="wrap narrow" id="my-order">
+
+    <div class="pt-proto pt-switch" id="state-switch">
+      <b>Prototype:</b> show this order as...
+      <div class="pt-switch-row">
+        <button type="button" data-show="paid" aria-pressed="false">Paid, no photos</button>
+        <button type="button" data-show="photos" aria-pressed="false">Photos in</button>
+        <button type="button" data-show="making" aria-pressed="false">Making</button>
+        <button type="button" data-show="proof" aria-pressed="true">Proof ready</button>
+        <button type="button" data-show="redo" aria-pressed="false">Redo</button>
+        <button type="button" data-show="loved" aria-pressed="false">Loved</button>
+      </div>
+    </div>
+
+    <h1>Your <em>portrait</em></h1>
+
+    <ol class="pt-prog" id="prog" aria-label="Where your order is">
+      <li>Ordered</li>
+      <li>Photos</li>
+      <li>Making</li>
+      <li>Proof</li>
+      <li>Yours</li>
+    </ol>
+
+    <!-- Paid, no photos -->
+    <section class="pt-state" data-state="paid" data-step="1" hidden>
+      <h2>Send me your photos</h2>
+      <p class="p-lede">Thank you! I can't wait to see your little one. Send me up to five<sup class="ast">*</sup> and I'll choose the one that will make the best portrait.</p>
+      <div class="pt-actions">
+        <a class="btn btn-ink btn-big" href="photos.html">Send my photos</a>
+        <a class="pt-link" href="window.html">How to take one at a window</a>
+      </div>
+      <p class="pt-hint" style="margin-top:22px">If they aren't here in 3 days<sup class="ast">*</sup>, I'll send you one reminder.</p>
+    </section>
+
+    <!-- Photos in -->
+    <section class="pt-state" data-state="photos" data-step="2" hidden>
+      <h2>I have your photos</h2>
+      <p class="p-lede">Your photos are here. Thank you! I'm looking through them now, and I'll write to tell you which one I've picked.</p>
+      <p class="p-lede">Nothing for you to do until then.</p>
+    </section>
+
+    <!-- Making -->
+    <section class="pt-state" data-state="making" data-step="3" hidden>
+      <h2>Your proof by Tuesday, December 15<sup class="ast">*</sup></h2>
+      <p class="p-lede">I've picked the photo and I'm making your portrait now. I check each one by eye before you see it.</p>
+      <p class="p-lede">Nothing for you to do until then.</p>
+    </section>
+
+    <!-- Proof ready -->
+    <section class="pt-state" data-state="proof" data-step="4">
+      <h2>Your proof is ready</h2>
+      <p class="p-lede">Here it is! Color or black and white? Why, both, of course!</p>
+      <div class="pt-proofwrap">
+        <div class="p-frame" role="img" aria-label="An empty gold frame where the proof will show">
+          <p>Your proof</p>
+        </div>
+        <p class="pt-caption">This is your proof. It's screen size, with my little mark in the white border. Your finished files are full size, with no mark.</p>
+      </div>
+      <div class="pt-choice">
+        <button type="button" class="btn btn-ink" id="love">I love it</button>
+        <button type="button" class="btn btn-line" id="change" aria-expanded="false" aria-controls="change-box">Please change something</button>
+      </div>
+      <div class="pt-change" id="change-box" hidden>
+        <div class="pt-field">
+          <label for="change-text">Tell me what you see. A change here, or a fresh start from another of your photos.</label>
+          <textarea class="pt-input" id="change-text"></textarea>
+        </div>
+        <button type="button" class="btn btn-ink btn-wide" id="change-send">Send to Melanie</button>
+      </div>
+      <p class="pt-caption">If I don't hear from you, your finished files come to you in 14 days<sup class="ast">*</sup>.</p>
+    </section>
+
+    <!-- Redo -->
+    <section class="pt-state" data-state="redo" data-step="3" hidden>
+      <h2>I'm on it</h2>
+      <p class="p-lede">Thank you for telling me. I'm redoing it now, and your new proof will be here soon.</p>
+      <p class="p-lede">If it still isn't the portrait you'd frame, tell me again. I'll redo it until you love it.</p>
+      <div class="pt-quote" id="asked" hidden><b>You asked</b><span id="asked-text"></span></div>
+    </section>
+
+    <!-- Loved -->
+    <section class="pt-state" data-state="loved" data-step="5" hidden>
+      <h2>It's yours</h2>
+      <p class="p-lede">I'm so glad you love it! Here is your little one's heirloom portrait. It's yours to print as often as you like.</p>
+      <div class="pt-rows">
+        <div class="pt-row">
+          <div><h3>The portrait in color</h3><p>Sized for an 8 x 10<sup class="ast">*</sup></p></div>
+          <a href="#" data-nofile>Download</a>
+        </div>
+        <div class="pt-row">
+          <div><h3>The portrait in black and white</h3><p>Sized for an 8 x 10<sup class="ast">*</sup></p></div>
+          <a href="#" data-nofile>Download</a>
+        </div>
+        <div class="pt-row">
+          <div><h3>My print and card guide</h3><p>With my print release, in case the photo counter asks</p></div>
+          <a href="#" data-nofile>Download</a>
+        </div>
+        <div class="pt-row">
+          <div><h3>A little <span class="pt-nb">thank-you</span> card from me</h3><p>To print or to keep</p></div>
+          <a href="#" data-nofile>Download</a>
+        </div>
+        <div class="pt-row">
+          <div><h3>A copy for Lolly</h3><p>A 5 x 7 card with her name on it<sup class="ast">*</sup></p></div>
+          <a href="#" data-nofile>Download</a>
+        </div>
+        <div class="pt-row">
+          <div><h3>A copy for Gammie</h3><p>A 5 x 7 card with her name on it<sup class="ast">*</sup></p></div>
+          <a href="#" data-nofile>Download</a>
+        </div>
+      </div>
+      <p class="pt-say" id="nofile-say" role="status" hidden>Prototype: there is no file behind this yet.</p>
+      <p class="sub">Start with the guide. It shows you how to print and frame your portrait, and how to make a Christmas card from it. Keep these files somewhere safe.</p>
+      <div class="pt-track">
+        <p><b style="font-weight:500">Your print is on its way from my lab to your door.</b></p>
+        <p>Tracking number 0000 0000 0000<sup class="ast">*</sup></p>
+        <p><a class="pt-link" href="#" data-nofile>Follow your print</a></p>
+      </div>
+    </section>
+
+    <div class="pt-proto pt-proto-end">
+      <span><b>Prototype.</b> "I love it" and "Send to Melanie" move the order on, as the real page will. The other side of this is <a href="studio.html">Melanie's page</a>.</span>
+      <a href="index.html">All pages</a>
+    </div>
+  </div>
+</main>
+
+<footer class="p-foot">
+  <span class="brand-script">Heirloom</span>
+  <p>Childhood Heirloom Portraiture</p>
+  <p>Photographers: my full heirloom portrait course is coming.</p>
+  <p>* Sample wording or figure, shown for approval. Not final.</p>
+  <p>© 2026 Childhood Heirloom Portraiture</p>
+</footer>
+<script src="proto.js"></script>
+</body>
+</html>
