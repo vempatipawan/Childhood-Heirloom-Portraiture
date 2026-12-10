@@ -12,96 +12,153 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-after.jpg">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site.css">
 <style>
   .ast { color: var(--gold-text); font-size: 0.6em; font-weight: 500; }
   section[id] { scroll-margin-top: 84px; }
-  .brand-words .p-caps-top { margin-top: 0; margin-bottom: -2px; }
-  .brand-words .brand-script { line-height: 0.95; }
   .p-bar { display: block; background: var(--night); color: #fff; text-align: center; font-size: 0.92rem; padding: 10px 16px; text-decoration: none; line-height: 1.4; }
   .p-bar b { font-weight: 500; color: var(--gold-lt); }
-  .p-nav { display: none; gap: 24px; font-size: 0.95rem; }
-  .p-nav a { text-decoration: none; color: var(--ink-soft); }
-  .p-nav a:hover { color: var(--ink); }
-  @media (min-width: 900px) { .p-nav { display: flex; } }
-  .p-hero { padding: 56px 22px 64px; background: linear-gradient(#fff, var(--sky)); }
-  .p-hero-grid { display: grid; gap: 40px; align-items: center; }
-  @media (min-width: 900px) { .p-hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
-  .p-lede { margin-top: 20px; font-size: 1.2rem; color: var(--ink-soft); max-width: 34em; }
-  .p-promise-line { margin-top: 16px; font-weight: 500; }
-  .p-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-  .p-founding { margin-top: 18px; font-size: 1rem; color: var(--ink-soft); }
+  .p-bar:hover { background: #1b2a48; }
+
+  .section, .band { padding: 72px 22px; }
+  @media (min-width: 900px) { .section, .band { padding: 104px 40px; } }
+
+  /* hero */
+  .p-hero { padding: 48px 22px 72px; background: linear-gradient(#fff 30%, var(--sky)); }
+  .p-hero-grid { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 900px) { .p-hero { padding: 80px 40px 104px; } .p-hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 72px; } }
+  .p-hero h1 em { display: inline-block; }
+  /* phones: the picture leads, so the before and after is the first thing she sees */
+  @media (max-width: 899px) {
+    .p-hero { padding-top: 26px; }
+    .p-hero-grid { gap: 34px; }
+    .p-hero .ba { order: -1; width: min(310px, 84%); }
+  }
+  .p-lede { margin-top: 22px; font-size: 1.2rem; color: var(--ink-soft); max-width: 34em; }
+  .p-promise-line { margin-top: 18px; font-weight: 500; padding-left: 16px; border-left: 2px solid var(--gold); }
+  .p-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  .p-founding { margin-top: 20px; font-size: 1rem; color: var(--ink-soft); }
   .p-founding b { color: var(--ink); font-weight: 500; }
-  .p-frame { margin-inline: auto; width: min(340px, 86%); aspect-ratio: 4 / 5; border: 10px solid var(--gold); outline: 1px solid var(--gold-text); outline-offset: -16px; border-radius: 6px; background: radial-gradient(ellipse at center, #e9eef5 0%, #f6f8fb 52%, #ffffff 74%); display: grid; place-items: center; padding: 28px; text-align: center; box-shadow: var(--lift); }
-  .p-frame p { font-family: var(--serif); font-size: 1.25rem; line-height: 1.35; color: var(--ink-soft); }
-  .p-frame small { display: block; margin-top: 10px; font-family: var(--sans); font-size: 0.82rem; color: var(--gold-text); }
-  .p-steps { margin-top: 40px; display: grid; gap: 22px; }
-  @media (min-width: 900px) { .p-steps { grid-template-columns: repeat(3, 1fr); } }
-  .p-step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; }
-  .p-step .n { font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--gold-text); }
-  .p-step h3 { margin-top: 8px; }
-  .p-step p { margin-top: 10px; color: var(--ink-soft); }
-  .p-list { margin: 36px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
-  .p-list li { padding: 20px 0; border-top: 1px solid var(--line); }
+
+  /* how it works */
+  .p-head { max-width: 40rem; }
+  .p-head.center { margin-inline: auto; text-align: center; }
+  /* an open, ruled sequence, as on the earlier pages: the numerals carry the order, no boxes */
+  .p-steps { margin: 44px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
+  @media (min-width: 900px) { .p-steps { grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 56px; } }
+  .p-step { position: relative; padding: 26px 0 30px; }
+  .p-step + .p-step { border-top: 1px solid var(--line); }
+  @media (min-width: 900px) { .p-step, .p-step + .p-step { border-top: 0; padding: 0; } }
+  .p-step .n { display: flex; align-items: center; gap: 16px; font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 3.6rem); font-weight: 500; line-height: 0.9; color: var(--gold-text); font-variant-numeric: lining-nums; }
+  .p-step .n::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), rgba(201, 165, 90, 0)); }
+  .p-step h3 { margin-top: 18px; }
+  .p-step p { margin-top: 10px; color: var(--ink-soft); max-width: 30em; }
+
+  /* the gallery */
+  .gal { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (min-width: 720px) { .gal { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+  .gal .print { transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+  .gal .print:hover { transform: translateY(-4px); box-shadow: var(--print-shadow-up); }
+  .gal img { transition: filter 0.6s var(--ease); }
+  .gal.is-bw img { filter: grayscale(1) contrast(1.05); }
+  .gal-note { margin-top: 30px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--ink-soft); }
+
+  /* what you get */
+  .p-list { margin: 36px 0 0; padding: 0; list-style: none; display: grid; }
+  .p-list li { position: relative; padding: 22px 0 22px 30px; border-top: 1px solid var(--line); }
+  .p-list li::before { content: ""; position: absolute; left: 2px; top: 34px; width: 7px; height: 7px; border: 1px solid var(--gold-deep); transform: rotate(45deg); }
   .p-list li:last-child { border-bottom: 1px solid var(--line); }
   .p-list h3 { font-size: 1.45rem; }
   .p-list p { margin-top: 6px; color: var(--ink-soft); }
-  .p-tag { display: inline-block; margin-top: 44px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-text); }
-  .p-promise { text-align: center; }
+  .p-get { display: grid; gap: 0; }
+  .p-get-pic { margin: 48px 0 0; }
+  .p-get-a, .p-get-b { max-width: 680px; }
+  @media (min-width: 980px) {
+    .p-get { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-areas: "a pic" "b pic"; column-gap: 80px; align-items: start; }
+    .p-get-a { grid-area: a; } .p-get-b { grid-area: b; }
+    .p-get-pic { grid-area: pic; position: sticky; top: 120px; margin-top: 104px; }
+  }
+  .p-get-pic img { aspect-ratio: 1600 / 1122; }
+  .p-found-h { margin-top: 64px; font-size: clamp(1.7rem, 4.4vw, 2.1rem); }
+  .p-founders { margin-top: 18px; border: 1px solid var(--gold-hair); border-radius: 16px; padding: 6px 24px; background: linear-gradient(#fffdf7, #fff); }
+  .p-founders .p-list { margin-top: 0; }
+  .p-founders .p-list li:first-child { border-top: 0; }
+  .p-founders .p-list li:last-child { border-bottom: 0; }
+
+  /* the promise */
+  .p-promise { position: relative; text-align: center; overflow: hidden; }
+  .p-promise::before { content: ""; position: absolute; inset: 22px; border: 1px solid rgba(230, 207, 150, 0.22); border-radius: 4px; pointer-events: none; }
   .p-promise h2 { color: #fff; }
   .p-promise p { margin: 18px auto 0; max-width: 32em; color: #dfe6f1; font-size: 1.15rem; }
-  .p-promise .last { color: #fff; font-family: var(--serif); font-size: 1.7rem; line-height: 1.25; margin-top: 28px; }
-  .p-prices { margin-top: 36px; display: grid; gap: 14px; }
-  .p-price { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-  .p-price.now { border: 2px solid var(--gold); background: #fffdf7; }
+  .p-promise .last { color: #fff; font-family: var(--serif); font-size: clamp(1.6rem, 4.6vw, 2.1rem); line-height: 1.25; margin-top: 28px; }
+
+  /* the price */
+  .p-prices { margin-top: 40px; display: grid; gap: 14px; }
+  .p-price { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .p-price.now { position: relative; border: 1.5px solid var(--gold); background: #fffdf7; }
   .p-price .what { font-weight: 400; }
   .p-price .what small { display: block; color: var(--ink-soft); font-size: 0.9rem; font-weight: 300; }
-  .p-price .amt { font-family: var(--serif); font-size: 2rem; font-weight: 600; white-space: nowrap; }
-  .p-oneprice { margin-top: 22px; font-weight: 500; text-align: center; }
+  .p-price .amt { font-family: var(--serif); font-size: 2.1rem; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; }
+  .p-oneprice { margin-top: 26px; font-family: var(--serif); font-size: 1.45rem; font-weight: 500; text-align: center; }
   .p-soon { margin-top: 14px; text-align: center; color: var(--ink-soft); font-size: 0.95rem; }
-  .p-else { margin-top: 28px; display: grid; gap: 0; }
-  .p-else div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .p-else div:last-child { border-bottom: 1px solid var(--line); }
-  .p-else span:last-child { font-weight: 500; white-space: nowrap; }
-  .p-faq { margin-top: 32px; }
-  .p-faq details { border-top: 1px solid var(--line); padding: 18px 0; }
+  .p-safe { max-width: 30em; margin-inline: auto; font-size: 0.85rem; }
+
+  /* Melanie */
+  .p-mel { display: grid; gap: 40px; align-items: center; }
+  @media (min-width: 960px) { .p-mel { grid-template-columns: 1.15fr 0.85fr; gap: 72px; } }
+  .p-scene { margin: 0; }
+  .p-scene .print { padding: clamp(8px, 1.6vw, 12px); }
+  .p-scene img { aspect-ratio: 1600 / 908; }
+
+  /* questions */
+  .p-faq { margin-top: 36px; }
+  .p-faq details { border-top: 1px solid var(--line); }
   .p-faq details:last-child { border-bottom: 1px solid var(--line); }
-  .p-faq summary { cursor: pointer; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.3; list-style: none; padding-right: 28px; position: relative; }
+  .p-faq summary { cursor: pointer; padding: 20px 44px 20px 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 600; line-height: 1.3; list-style: none; position: relative; transition: color 0.2s var(--ease); }
+  .p-faq summary:hover { color: var(--blue); }
   .p-faq summary::-webkit-details-marker { display: none; }
-  .p-faq summary::after { content: "+"; position: absolute; right: 0; top: -2px; color: var(--gold-text); font-family: var(--sans); font-weight: 300; font-size: 1.6rem; }
-  .p-faq details[open] summary::after { content: "\2212"; }
-  .p-faq p { margin-top: 10px; color: var(--ink-soft); }
-  .p-soonbox { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-  .p-soonbox p { margin-top: 8px; color: var(--ink-soft); }
-  .p-final { text-align: center; }
+  .p-faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 20px; height: 20px; margin-top: -10px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5v14M5 12h14' fill='none' stroke='%237f6126' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform 0.35s var(--ease); }
+  .p-faq details[open] summary::after { transform: rotate(45deg); }
+  .p-faq details p { padding: 0 0 22px; color: var(--ink-soft); }
+  .p-soonbox { margin-top: 36px; display: grid; grid-template-columns: 56px 1fr; gap: 18px; align-items: center; background: var(--sky); border-radius: var(--radius); padding: 22px 24px; }
+  .p-soonbox img { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 0 0 1px var(--gold-hair), 0 10px 18px -10px rgba(20, 33, 58, 0.5); }
+  .p-soonbox h3 { font-size: 1.35rem; }
+  .p-soonbox p { margin-top: 4px; color: var(--ink-soft); }
+
+  /* the last word */
+  .p-final { text-align: center; background: linear-gradient(#fff, var(--sky)); }
+  .p-final .oval { width: min(240px, 62%); margin-bottom: 40px; }
   .p-final h2 { font-size: clamp(2.2rem, 7vw, 3.4rem); }
-  .p-foot { background: var(--night); color: #cdd6e4; padding: 44px 22px; text-align: center; font-size: 0.92rem; }
-  .p-foot .brand-script { font-size: 2.6rem; color: #fff; }
-  .p-foot p { margin-top: 10px; }
-  .p-foot a { color: #fff; }
-  .section, .band { padding: 64px 22px; }
-  @media (min-width: 900px) { .section, .band { padding: 88px 22px; } }
 </style>
 </head>
 <body>
 <a class="p-bar" href="#price"><b>Founding Families:</b> your child's heirloom portrait, $129<sup class="ast">*</sup> for the first 10<sup class="ast">*</sup> families.</a>
 
-<header class="top" id="top">
-  <a class="brand" href="#top" aria-label="Childhood Heirloom Portraiture, home">
+<header class="top site-top" id="top">
+  <a class="brand" href="index.html" aria-label="Childhood Heirloom Portraiture, home">
     <img class="brand-mark" src="assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#get">What you get</a>
-    <a href="#promise">The promise</a>
-    <a href="#price">Price</a>
-    <a href="#questions">Questions</a>
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="prototype/order.html">Order</a>
+    <a href="prototype/gift.html">Give a portrait</a>
+    <a href="prototype/window.html">The window photo</a>
+    <a href="prototype/course.html">Mini course</a>
+    <a href="prototype/my-order.html">My order</a>
+    <a class="snav-quiet" href="prototype/studio.html">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="prototype/order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="#price">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="prototype/order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
 <main>
@@ -113,74 +170,120 @@
       <p class="p-lede">Send me a photo of your child. I'll make it a white vignetted heirloom portrait, in color and in black and white, ready to frame.</p>
       <p class="p-promise-line">You see it before it's final. I redo it until you love it.</p>
       <div class="p-actions">
-        <a class="btn btn-ink btn-big" href="#price">Start my portrait</a>
-        <a href="#how">See how it works</a>
+        <a class="btn btn-ink btn-big" href="prototype/order.html">Start my portrait</a>
+        <a class="go-link" href="#how">See how it works</a>
       </div>
       <p class="p-founding"><b>Founding Families: $129<sup class="ast">*</sup></b> for the first 10<sup class="ast">*</sup>. Then $179<sup class="ast">*</sup>.</p>
     </div>
-    <div class="p-frame" role="img" aria-label="A gold frame, waiting for the first family's portrait">
-      <p>The first family's before and after goes here.<small>Shown only with the parent's written yes.</small></p>
+    <div class="ba">
+      <div class="print">
+        <div class="compare" style="--pos:50%" data-intro>
+          <img class="compare-img" src="assets/img/hero-after.jpg" alt="The finished heirloom portrait: a little girl in a pink smocked dress on a soft white vignette" width="800" height="1000" fetchpriority="high">
+          <div class="compare-before">
+            <img class="compare-img" src="assets/img/hero-before.jpg" alt="The phone photo it started from: the same girl on a sofa with her mother" width="800" height="1000">
+          </div>
+          <span class="tag tag-before">Before</span>
+          <span class="tag tag-after">After</span>
+          <div class="compare-line" aria-hidden="true"><span class="compare-knob"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the phone photo and the finished portrait">
+        </div>
+      </div>
+      <p class="ba-cap">Drag to compare</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="how">
   <div class="wrap">
-    <h2>How it <em>works</em></h2>
-    <div class="p-steps">
-      <div class="p-step">
+    <div class="p-head" data-reveal>
+      <h2>How it <em>works</em></h2>
+    </div>
+    <ol class="p-steps" data-reveal>
+      <li class="p-step">
         <div class="n">1</div>
         <h3>Send me your photos</h3>
         <p>Up to five<sup class="ast">*</sup>. I'll pick the one that will make the best portrait. Not sure you have one? I'll show you how to take it at a window in two minutes.</p>
-      </div>
-      <div class="p-step">
+      </li>
+      <li class="p-step">
         <div class="n">2</div>
         <h3>I make your portrait</h3>
         <p>Myself, and I check each one by eye. The soft white vignette, the natural skin, the classic look. You'll have your proof within 5 days<sup class="ast">*</sup> of your photo.</p>
-      </div>
-      <div class="p-step">
+      </li>
+      <li class="p-step">
         <div class="n">3</div>
         <h3>You see it, then it's yours</h3>
         <p>Tell me you love it and I send the full files, in color and in black and white, sized for an 8 x 10<sup class="ast">*</sup>. Want something changed? I'll redo it.</p>
-      </div>
-    </div>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="band band-sky" id="get">
-  <div class="wrap narrow">
-    <h2>What you <em>get</em></h2>
-    <ul class="p-list">
+<section class="band band-sky" id="portraits" aria-labelledby="portraits-h">
+  <div class="wrap">
+    <div class="p-head center" data-reveal>
+      <h2 id="portraits-h">In color and in <em>black and white</em></h2>
+      <div class="tone" role="group" aria-label="Show the portraits in" data-tone="gal">
+        <button type="button" data-mode="color" aria-pressed="true">Color</button>
+        <button type="button" data-mode="bw" aria-pressed="false">Black and white</button>
+      </div>
+    </div>
+    <div class="gal" id="gal" data-reveal>
+      <figure class="print"><img src="assets/img/portrait-1.jpg" alt="Sample portrait: a little girl with a white bow, in a pink smocked dress" width="640" height="800" loading="lazy" decoding="async" sizes="(min-width: 1120px) 340px, (min-width: 720px) 30vw, 46vw"></figure>
+      <figure class="print"><img src="assets/img/portrait-2.jpg" alt="Sample portrait: a little boy laughing, in a white shirt with a round collar" width="640" height="800" loading="lazy" decoding="async" sizes="(min-width: 1120px) 340px, (min-width: 720px) 30vw, 46vw"></figure>
+      <figure class="print"><img src="assets/img/portrait-3.jpg" alt="Sample portrait: a baby with soft curls in white, on a round white vignette" width="640" height="800" loading="lazy" decoding="async" sizes="(min-width: 1120px) 340px, (min-width: 720px) 30vw, 46vw"></figure>
+      <figure class="print"><img src="assets/img/portrait-4.jpg" alt="Sample portrait: a little boy in white, looking up" width="640" height="800" loading="lazy" decoding="async" sizes="(min-width: 1120px) 340px, (min-width: 720px) 30vw, 46vw"></figure>
+      <figure class="print"><img src="assets/img/portrait-6.jpg" alt="Sample portrait: a little boy in white with his hands over his mouth" width="640" height="800" loading="lazy" decoding="async" sizes="(min-width: 1120px) 340px, (min-width: 720px) 30vw, 46vw"></figure>
+      <figure class="print"><img src="assets/img/portrait-5.jpg" alt="Sample portrait: a little boy in white, smiling" width="640" height="800" loading="lazy" decoding="async" sizes="(min-width: 1120px) 340px, (min-width: 720px) 30vw, 46vw"></figure>
+    </div>
+    <p class="gal-note">Sample portraits by Melanie.</p>
+  </div>
+</section>
+
+<section class="section" id="get">
+  <div class="wrap p-get">
+   <div class="p-get-a">
+    <h2 data-reveal>What you <em>get</em></h2>
+    <ul class="p-list" data-reveal>
       <li><h3>Your child's heirloom portrait, made by me</h3><p>Color and black and white. Both are yours to print as often as you like.</p></li>
       <li><h3>I choose the photo</h3><p>Send up to five<sup class="ast">*</sup>. Picking the right one matters more than you'd think.</p></li>
       <li><h3>Your proof first</h3><p>You see it before it's final. If you don't love it, I redo it until you do.</p></li>
       <li><h3>My print and card guide</h3><p>How to print it and frame it. How to make your Christmas card from it: print it at a local lab and attach it to a plain blank card, or upload it to a card maker. Which paper and card shape suit an heirloom portrait, and what to write inside.</p></li>
     </ul>
+   </div>
 
-    <span class="p-tag">For Founding Families</span>
-    <ul class="p-list" style="margin-top:14px">
-      <li><h3>A copy for each grandmother</h3><p>The same portrait as a 5 x 7 card with her name on it<sup class="ast">*</sup>. Lolly, Fancy, Gammie, whatever your children call her.</p></li>
-      <li><h3>My mini course, at no charge</h3><p>So you can make the next one yourself in my app, which will be free for everyone when the App Store opens it<sup class="ast">*</sup>.</p></li>
-      <li><h3>A seat at Founding Families' Portrait Night</h3><p>One live hour with me when the app opens<sup class="ast">*</sup>. Bring a photo, finish a portrait.</p></li>
-      <li><h3>A place in my Founding Families group</h3><p>A private group<sup class="ast">*</sup> with me and the other first families.</p></li>
-      <li><h3>You hear first</h3><p>If I open places for Easter and Mother's Day<sup class="ast">*</sup>, Founding Families hear before anyone else.</p></li>
-    </ul>
+    <figure class="p-get-pic" data-reveal>
+      <div class="print"><img src="assets/img/scene-set.jpg" alt="Christmas cards made from heirloom portraits, laid on a wooden table with an envelope and a few ornaments" width="1600" height="1122" loading="lazy" decoding="async" sizes="(min-width: 1120px) 500px, (min-width: 980px) 44vw, 92vw"></div>
+    </figure>
+
+   <div class="p-get-b">
+    <h3 class="p-found-h" data-reveal>For Founding <em>Families</em></h3>
+    <div class="p-founders" data-reveal>
+      <ul class="p-list">
+        <li><h3>A copy for each grandmother</h3><p>The same portrait as a 5 x 7 card with her name on it<sup class="ast">*</sup>. Lolly, Fancy, Gammie, whatever your children call her.</p></li>
+        <li><h3>My mini course, at no charge</h3><p>So you can make the next one yourself in my app, which will be at no charge for everyone when the App Store opens it<sup class="ast">*</sup>.</p></li>
+        <li><h3>A seat at Founding Families' Portrait Night</h3><p>One live hour with me when the app opens<sup class="ast">*</sup>. Bring a photo, finish a portrait.</p></li>
+        <li><h3>A place in my Founding Families group</h3><p>A private group<sup class="ast">*</sup> with me and the other first families.</p></li>
+        <li><h3>You hear first</h3><p>If I open places for Easter and Mother's Day<sup class="ast">*</sup>, Founding Families hear before anyone else.</p></li>
+      </ul>
+    </div>
+   </div>
   </div>
 </section>
 
 <section class="band band-night p-promise" id="promise">
-  <div class="wrap narrow">
+  <div class="wrap narrow" data-reveal>
     <h2>The Love-It Promise</h2>
     <p>You see your portrait before it's final.</p>
     <p class="last">If you don't love it, I'll redo it until you do.</p>
     <p>And if none of your photos will make a portrait I'd frame, I'll tell you before I start, and send your money back.</p>
+    <div class="orn" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
 <section class="section" id="price">
   <div class="wrap narrow">
-    <h2 class="center">One <em>price</em></h2>
-    <div class="p-prices">
+    <h2 class="center" data-reveal>One <em>price</em></h2>
+    <div class="p-prices" data-reveal>
       <div class="p-price now"><span class="what">Founding Families<small>The first 10<sup class="ast">*</sup> families, with every Founding gift above</small></span><span class="amt">$129<sup class="ast">*</sup></span></div>
       <div class="p-price"><span class="what">After that</span><span class="amt">$179<sup class="ast">*</sup></span></div>
       <div class="p-price"><span class="what">A brother or sister<small>In the same order, at the Founding price</small></span><span class="amt">$99<sup class="ast">*</sup></span></div>
@@ -188,26 +291,32 @@
     </div>
     <p class="p-oneprice">One price. Every file is yours.</p>
     <div class="p-actions" style="justify-content:center">
-      <a class="btn btn-ink btn-big" href="#price" aria-disabled="true">Start my portrait</a>
+      <a class="btn btn-ink btn-big" href="prototype/order.html">Start my portrait</a>
     </div>
     <p class="p-soon">Ordering opens soon. It comes by email, so the post can't make it late.</p>
-    <p class="p-soon" style="font-size:0.85rem">Your photos come only to me and are used only for your portrait. I never show a child's portrait without the parent's written yes.</p>
+    <p class="p-soon p-safe">Your photos come only to me and are used only for your portrait. I never show a child's portrait without the parent's written yes.</p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap narrow">
-    <h2>I'm <em>Melanie</em></h2>
-    <p class="sub">I make heirloom portraits of children in Charleston, South Carolina<sup class="ast">*</sup>. White vignette, natural skin, a sweet white or pastel outfit. The kind your mother hung in the hallway.</p>
-    <p class="sub">In the South, you grow up with portraits in the hallway. One of you at three. One of your brother at four. Your mother kept them, and one day they're yours.</p>
-    <p class="sub">I built Childhood Heirloom Portraiture so a family doesn't need a studio to have one.</p>
+<section class="band band-sky" id="melanie">
+  <div class="wrap p-mel">
+    <figure class="p-scene" data-reveal>
+      <div class="print"><img src="assets/img/scene-mantel.jpg" alt="A framed heirloom portrait of a little girl on a mantel, with two Christmas cards made from it standing on either side" width="1600" height="908" loading="lazy" decoding="async" sizes="(min-width: 1120px) 600px, (min-width: 960px) 54vw, 92vw"></div>
+    </figure>
+    <div data-reveal>
+      <h2>I'm <em>Melanie</em></h2>
+      <p class="sub">I make heirloom portraits of children in Charleston, South Carolina<sup class="ast">*</sup>. White vignette, natural skin, a sweet white or pastel outfit. The kind your mother hung in the hallway.</p>
+      <p class="sub">In the South, you grow up with portraits in the hallway. One of you at three. One of your brother at four. Your mother kept them, and one day they're yours.</p>
+      <p class="sub">I built Childhood Heirloom Portraiture so a family doesn't need a studio to have one.</p>
+      <div class="orn left" aria-hidden="true"><i></i></div>
+    </div>
   </div>
 </section>
 
-<section class="band band-sky" id="questions">
+<section class="section" id="questions">
   <div class="wrap narrow">
-    <h2>Questions</h2>
-    <div class="p-faq">
+    <h2 data-reveal>Questions</h2>
+    <div class="p-faq" data-reveal>
       <details><summary>What kind of photo do I need?</summary><p>A clear one, in soft light, where I can see her face. From the elbows up is ideal. Send me up to five<sup class="ast">*</sup> and I'll choose. If none will do, I'll tell you exactly what to retake.</p></details>
       <details><summary>What if I don't like it?</summary><p>Then I redo it. A change here, or a fresh start from another photo, until you love it.</p></details>
       <details><summary>How long does it take?</summary><p>Your proof within 5 days<sup class="ast">*</sup> of your photo.</p></details>
@@ -217,33 +326,52 @@
       <details><summary>Do you use AI?</summary><p>I make every portrait myself, in my own app. A few of its tools use an AI service, for things like the outfit and a wider frame<sup class="ast">*</sup>. I check every portrait by eye before you see it, so she still looks like herself. If you'd rather I use none on your photo, tell me and I won't<sup class="ast">*</sup>.</p></details>
       <details><summary>Can my children be together?</summary><p>Each child has a portrait of their own, and a brother or sister is $99<sup class="ast">*</sup> in the same order. I can also set them together on one piece, each in an oval<sup class="ast">*</sup>. Or I'll show you how to seat them together for one photo. Your choice.</p></details>
       <details><summary>Will you show my child's portrait to anyone?</summary><p>Never without your written yes.</p></details>
-      <details><summary>Is this the app?</summary><p>No. I make this one for you. The app is for making the next one yourself. It will be free for everyone when it opens, and Founding Families get my mini course with it at no charge.</p></details>
+      <details><summary>Is this the app?</summary><p>No. I make this one for you. The app is for making the next one yourself. It will be at no charge for everyone when it opens, and Founding Families get my mini course with it at no charge.</p></details>
     </div>
 
-    <div class="p-soonbox">
-      <h3>Coming soon: the Childhood Heirloom app</h3>
-      <p>Make your own heirloom portraits on your phone. Coming to the App Store.</p>
+    <div class="p-soonbox" data-reveal>
+      <img src="assets/icon-96.png" width="56" height="56" alt="" loading="lazy">
+      <div>
+        <h3>Coming soon: the Childhood Heirloom app</h3>
+        <p>Make your own heirloom portraits on your phone. Coming to the App Store.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section p-final">
-  <div class="wrap narrow">
+  <div class="wrap narrow" data-reveal>
+    <div class="oval"><img src="assets/img/portrait-3.jpg" alt="Sample portrait: a baby with soft curls in white" width="640" height="800" loading="lazy" decoding="async"></div>
     <h2>They are only this little <em>once.</em></h2>
     <div class="p-actions" style="justify-content:center">
-      <a class="btn btn-ink btn-big" href="#price">Start my portrait</a>
+      <a class="btn btn-ink btn-big" href="prototype/order.html">Start my portrait</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="index.html" aria-current="page">Home</a><a href="prototype/order.html">Order</a><a href="prototype/gift.html">Give a portrait</a><a href="prototype/my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="prototype/window.html">The window photo</a><a href="prototype/course.html">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="prototype/studio.html">Melanie's page</a><a href="prototype/index.html">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>Room photographs: Nathan Fertig and Annie Spratt (CC0, via Wikimedia Commons).</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="site.js"></script>
 </body>
 </html>

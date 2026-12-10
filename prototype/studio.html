@@ -6,155 +6,292 @@
 <title>Melanie's page | Childhood Heirloom Portraiture (prototype)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213A">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="proto.css">
 </head>
 <body>
 <div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
 
-<header class="top" id="top">
+<header class="top site-top" id="top">
   <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
-    <span class="pt-mark" aria-hidden="true"></span>
+    <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
     <a href="order.html">Order</a>
-    <a href="window.html">The window photo</a>
     <a href="gift.html">Give a portrait</a>
+    <a href="window.html">The window photo</a>
     <a href="course.html">Mini course</a>
     <a href="my-order.html">My order</a>
+    <a class="snav-quiet" href="studio.html" aria-current="page">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
-<main class="pt-main">
-  <div class="wrap">
-    <h1>Melanie's <em>orders</em></h1>
-    <p class="p-lede">Every family, and what each one needs from you next. Only you can open this page.</p>
+<main id="studio">
+  <section class="pt-top st-top">
+    <div class="wrap">
+      <h1><span id="hello">Hello</span>, <em>Melanie</em></h1>
+      <p class="p-lede">Here is your studio at a glance. Only you can open this page.</p>
 
-    <div class="pt-studio" id="studio">
-
-      <div class="pt-list">
-        <ul class="pt-orders" aria-label="Orders">
-          <li><button type="button" class="pt-order" aria-current="true"
-            data-family="Hartwell" data-state="Photos in" data-days="5"
-            data-next="Look through her photos and pick the one that will make the best portrait."
-            data-kids="1 child" data-extras="A print from your lab. Christmas frame: Holly wreath."
-            data-grans="Lolly, Gammie" data-address="The Hartwell family|14 Sample Street|Anytown, SC 00000">
-            <span><span class="fam">Hartwell</span><span class="st">Photos in</span></span>
-            <span class="days"><b>5<sup class="ast">*</sup></b>days left</span>
-          </button></li>
-          <li><button type="button" class="pt-order"
-            data-family="Reed" data-state="Making" data-days="2"
-            data-next="Make the portrait in the app, then add the final file below."
-            data-kids="2 children" data-extras="None"
-            data-grans="Fancy" data-address="">
-            <span><span class="fam">Reed</span><span class="st">Making</span></span>
-            <span class="days"><b>2<sup class="ast">*</sup></b>days left</span>
-          </button></li>
-          <li><button type="button" class="pt-order"
-            data-family="Okafor" data-state="Redo" data-days=""
-            data-next="She asked for a change. Her words are below. Add the new final file when it's done."
-            data-ask="Sample of her note: could the white around her be a little softer?"
-            data-kids="1 child" data-extras="A print from your lab."
-            data-grans="Nana, Mimi" data-address="The Okafor family|9 Example Avenue|Anytown, SC 00000">
-            <span><span class="fam">Okafor</span><span class="st">Redo</span></span>
-            <span class="days"></span>
-          </button></li>
-          <li><button type="button" class="pt-order"
-            data-family="Lindqvist" data-state="Proof ready" data-days=""
-            data-next="Her proof is with her. Nothing for you to do until she answers."
-            data-kids="1 child" data-extras="Christmas frame: Blue scalloped."
-            data-grans="Lolly" data-address="">
-            <span><span class="fam">Lindqvist</span><span class="st">Proof ready</span></span>
-            <span class="days"></span>
-          </button></li>
-        </ul>
-        <p class="pt-fine" style="margin-top:14px">The days count down from 5<sup class="ast">*</sup>, starting when her photos arrive.</p>
-      </div>
-
-      <div class="pt-detail" id="detail" aria-live="polite">
-        <p class="pt-back"><button type="button" class="pt-textbtn" id="back">All orders</button></p>
-
-        <h2>The <span data-f="family">Hartwell</span> family</h2>
-        <p class="p-founding" style="margin-top:8px"><b data-f="state">Photos in</b><span data-f="days-line"> · proof due in 5<sup class="ast">*</sup> days</span></p>
-        <p class="sub" data-f="next">Look through her photos and pick the one that will make the best portrait.</p>
-        <div class="pt-quote" data-f="ask" hidden></div>
-
-        <div class="pt-block">
-          <h3>Her photos</h3>
-          <p class="pt-hint">Tap one, then choose.</p>
-          <div class="pt-tiles" id="studio-tiles" role="group" aria-label="Her photos">
-            <button type="button" class="pt-tile" aria-pressed="false"><span class="n">1</span><span class="name">IMG_4102.jpg</span></button>
-            <button type="button" class="pt-tile" aria-pressed="false"><span class="n">2</span><span class="name">IMG_4103.jpg</span></button>
-            <button type="button" class="pt-tile" aria-pressed="false"><span class="n">3</span><span class="name">IMG_4107.jpg</span></button>
-            <button type="button" class="pt-tile" aria-pressed="false"><span class="n">4</span><span class="name">IMG_4110.jpg</span></button>
-            <button type="button" class="pt-tile" aria-pressed="false"><span class="n">5</span><span class="name">IMG_4111.jpg</span></button>
-          </div>
-          <div class="pt-actions">
-            <button type="button" class="btn btn-ink" id="pick">Pick this photo</button>
-            <button type="button" class="btn btn-line" id="retake" aria-expanded="false" aria-controls="retake-box">Ask for a retake</button>
-            <button type="button" class="pt-textbtn pt-tap" id="turndown" aria-expanded="false" aria-controls="turndown-box">Turn down</button>
-          </div>
-          <div class="pt-reveal" id="retake-box" hidden>
-            <div class="pt-field">
-              <label for="retake-tip">One line of advice for her retake</label>
-              <input class="pt-input" id="retake-tip" type="text">
-            </div>
-            <div class="pt-actions" style="margin-top:14px"><button type="button" class="btn btn-ink" id="retake-send">Send to her</button></div>
-          </div>
-          <div class="pt-reveal" id="turndown-box" hidden>
-            <p>Turn this order down? Her payment goes back to her in full, and she is told kindly.</p>
-            <div class="pt-actions" style="margin-top:14px">
-              <button type="button" class="btn btn-ink" id="turndown-yes">Yes, turn it down</button>
-              <button type="button" class="pt-textbtn" id="turndown-no">Keep the order</button>
-            </div>
-          </div>
-          <p class="pt-say" id="studio-say" role="status" hidden></p>
-        </div>
-
-        <div class="pt-block">
-          <h3>The final file</h3>
-          <p class="pt-hint">Add the finished portrait here. The proof is made automatically: a screen-size copy with your little mark in the white border. You upload one file and she sees her proof.</p>
-          <label class="pt-drop" id="final-drop" for="final" style="margin-top:16px">
-            <p style="margin-top:0;color:var(--ink)">Drop the final file here</p>
-            <span class="btn btn-line">Choose the file</span>
-            <input id="final" type="file" accept="image/*">
-          </label>
-          <p class="pt-say" id="final-say" role="status" hidden></p>
-          <p class="pt-fine" style="margin-top:12px"><button type="button" class="pt-textbtn" id="final-sample" style="font-size:inherit">Prototype: add a sample file name</button></p>
-        </div>
-
-        <div class="pt-block">
-          <h3>The order</h3>
-          <dl class="pt-facts">
-            <div><dt>Children</dt><dd data-f="kids">1 child</dd></div>
-            <div><dt>Extras</dt><dd data-f="extras">A print from your lab. Christmas frame: Holly wreath.</dd></div>
-            <div><dt>Grandmothers' names</dt><dd data-f="grans">Lolly, Gammie</dd></div>
-            <div><dt>Print address</dt><dd data-f="address">The Hartwell family<br>14 Sample Street<br>Anytown, SC 00000</dd></div>
-          </dl>
-          <p class="pt-fine" style="margin-top:12px" data-f="print-note">When she loves it, order the print from your lab and enter the tracking here.</p>
-        </div>
+      <div class="st-sum" role="group" aria-label="At a glance. Tap one to see those orders.">
+        <button type="button" class="st-stat" data-filter="photos" aria-pressed="false">
+          <span class="num" data-count="photos">1</span>
+          <span class="lbl">New photos to look at</span>
+        </button>
+        <button type="button" class="st-stat" data-filter="making" aria-pressed="false">
+          <span class="num" data-count="making">1</span>
+          <span class="lbl">Proofs to make</span>
+          <span class="sub">Next one due in 2<sup class="ast">*</sup> days</span>
+        </button>
+        <button type="button" class="st-stat" data-filter="proof" aria-pressed="false">
+          <span class="num" data-count="proof">1</span>
+          <span class="lbl">Waiting on the family</span>
+        </button>
+        <button type="button" class="st-stat" data-filter="loved" aria-pressed="false">
+          <span class="num" data-count="loved">1</span>
+          <span class="lbl">Delivered</span>
+        </button>
       </div>
     </div>
+  </section>
 
-    <div class="pt-proto pt-proto-end">
-      <span><b>Prototype.</b> The four families are made up, and the tiles stand in for her photos. On a phone the list opens one order at a time. What the buyer sees is on <a href="my-order.html">her order page</a>.</span>
-      <a href="index.html">All pages</a>
+  <div class="pt-main st-main">
+    <div class="wrap">
+
+      <section class="st-today" aria-labelledby="today-h">
+        <h2 id="today-h">What needs you <em>today</em></h2>
+        <ol class="st-todo" id="todo">
+          <li data-family="Hartwell" data-need="photos">
+            <button type="button" class="st-task" data-open="Hartwell">
+              <span class="st-face"><img src="../assets/img/hero-before.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
+              <span class="st-task-t"><b>Hartwell</b><span>Look through her 3 new photos and pick one.</span></span>
+              <span class="st-when">Proof due in 5<sup class="ast">*</sup> days</span>
+            </button>
+          </li>
+          <li data-family="Reed" data-need="making">
+            <button type="button" class="st-task" data-open="Reed">
+              <span class="st-face"><img src="../assets/img/portrait-2.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></span>
+              <span class="st-task-t"><b>Reed</b><span>She asked for a change. Make the new proof.</span></span>
+              <span class="st-when is-soon">Due in 2<sup class="ast">*</sup> days</span>
+            </button>
+          </li>
+          <li data-family="Lindqvist" data-need="loved">
+            <button type="button" class="st-task" data-open="Lindqvist">
+              <span class="st-face"><img src="../assets/img/hero-after.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
+              <span class="st-task-t"><b>Lindqvist</b><span>Order her print from your lab and add the tracking.</span></span>
+              <span class="st-when">Today</span>
+            </button>
+          </li>
+        </ol>
+        <p class="st-alldone" id="alldone" hidden>That's everything for today. Thank you, Melanie.</p>
+      </section>
+
+      <section class="st-orders" aria-labelledby="orders-h">
+        <div class="st-orders-head">
+          <h2 id="orders-h">Orders</h2>
+          <p class="st-filter" id="filter-line" hidden><span id="filter-name"></span> <button type="button" class="pt-textbtn" id="filter-clear">Show all orders</button></p>
+        </div>
+
+        <div class="pt-studio" id="studio-panes">
+          <div class="pt-list">
+            <ul class="pt-orders" aria-label="Orders">
+              <li><button type="button" class="pt-order"
+                data-family="Hartwell" data-key="photos" data-state="Photos in" data-days="5"
+                data-next="Look through her photos and pick the one that will make the best portrait."
+                data-photos="hero-before.jpg,hero-before.jpg|zoom-a,hero-before.jpg|zoom-b"
+                data-face="hero-before.jpg"
+                data-kids="1 child" data-extras="A print from your lab. Christmas frame: Holly wreath."
+                data-grans="Lolly, Gammie" data-address="The Hartwell family|14 Sample Street|Anytown, SC 00000">
+                <span class="st-face"><img src="../assets/img/hero-before.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
+                <span class="st-row-t"><span class="fam">Hartwell</span><span class="st pill" data-key="photos">Photos in</span></span>
+                <span class="days"><b>5<sup class="ast">*</sup></b>days left</span>
+              </button></li>
+              <li><button type="button" class="pt-order"
+                data-family="Reed" data-key="making" data-state="Redo" data-days="2"
+                data-next="She asked for a change. Her words are below. Add the new final file when it's done."
+                data-ask="Sample of her note: could the white around him be a little softer?"
+                data-photos="portrait-4.jpg,portrait-5.jpg,portrait-6.jpg" data-portrait="portrait-2.jpg" data-portrait-label="The proof she saw"
+                data-face="portrait-2.jpg"
+                data-kids="1 child" data-extras="None"
+                data-grans="Fancy" data-address="">
+                <span class="st-face"><img src="../assets/img/portrait-2.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></span>
+                <span class="st-row-t"><span class="fam">Reed</span><span class="st pill" data-key="making">Redo</span></span>
+                <span class="days"><b>2<sup class="ast">*</sup></b>days left</span>
+              </button></li>
+              <li><button type="button" class="pt-order"
+                data-family="Okafor" data-key="proof" data-state="Proof ready" data-days=""
+                data-next="Her proof is with her. Nothing for you to do until she answers."
+                data-photos="portrait-3.jpg" data-portrait="portrait-3.jpg" data-portrait-label="Her proof"
+                data-face="portrait-3.jpg"
+                data-kids="1 child" data-extras="A print from your lab."
+                data-grans="Nana, Mimi" data-address="The Okafor family|9 Example Avenue|Anytown, SC 00000">
+                <span class="st-face"><img src="../assets/img/portrait-3.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></span>
+                <span class="st-row-t"><span class="fam">Okafor</span><span class="st pill" data-key="proof">Proof ready</span></span>
+                <span class="days"></span>
+              </button></li>
+              <li><button type="button" class="pt-order"
+                data-family="Lindqvist" data-key="loved" data-state="Delivered" data-days=""
+                data-next="She loves it and her files are with her. Order the print from your lab and add the tracking."
+                data-photos="hero-before.jpg" data-portrait="hero-after.jpg" data-portrait-label="Her portrait"
+                data-face="hero-after.jpg"
+                data-kids="1 child" data-extras="A print from your lab. Christmas frame: Blue scalloped."
+                data-grans="Lolly" data-address="The Lindqvist family|3 Placeholder Lane|Anytown, SC 00000">
+                <span class="st-face"><img src="../assets/img/hero-after.jpg" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
+                <span class="st-row-t"><span class="fam">Lindqvist</span><span class="st pill" data-key="loved">Delivered</span></span>
+                <span class="days"></span>
+              </button></li>
+            </ul>
+            <p class="pt-fine" style="margin-top:14px">The days count down from 5<sup class="ast">*</sup>, starting when her photos arrive.</p>
+          </div>
+
+          <div class="pt-detail" id="detail" tabindex="-1">
+            <p class="pt-back"><button type="button" class="go-back" id="back">All orders</button></p>
+
+            <div class="st-dhead">
+              <span class="st-face st-face-big"><img data-f="face" src="../assets/img/hero-before.jpg" alt="" width="800" height="1000" decoding="async"></span>
+              <div>
+                <h2>The <span data-f="family">Hartwell</span> family</h2>
+                <p class="st-dstate"><span class="pill" data-f="pill" data-key="photos">Photos in</span><span data-f="days-line"> Proof due in 5<sup class="ast">*</sup> days</span></p>
+              </div>
+            </div>
+            <p class="sub" data-f="next">Look through her photos and pick the one that will make the best portrait.</p>
+            <div class="pt-quote" data-f="ask" hidden></div>
+
+            <!-- photos in: pick one -->
+            <div class="pt-block" data-for="photos">
+              <h3>Her photos</h3>
+              <p class="pt-hint">Tap one, then choose.</p>
+              <div class="st-photos" id="studio-tiles" role="group" aria-label="Her photos"></div>
+              <div class="pt-actions">
+                <button type="button" class="btn btn-ink" id="pick">Pick this photo</button>
+                <button type="button" class="btn btn-line" id="retake" aria-expanded="false" aria-controls="retake-box">Ask for a retake</button>
+                <button type="button" class="pt-textbtn pt-tap" id="turndown" aria-expanded="false" aria-controls="turndown-box">Turn down</button>
+              </div>
+              <div class="pt-reveal" id="retake-box" hidden>
+                <div class="pt-field">
+                  <label for="retake-tip">One line of advice for her retake</label>
+                  <input class="pt-input" id="retake-tip" type="text">
+                </div>
+                <div class="pt-actions" style="margin-top:14px"><button type="button" class="btn btn-ink" id="retake-send">Send to her</button></div>
+              </div>
+              <div class="pt-reveal" id="turndown-box" hidden>
+                <p>Turn this order down? Her payment goes back to her in full, and she is told kindly.</p>
+                <div class="pt-actions" style="margin-top:14px">
+                  <button type="button" class="btn btn-ink" id="turndown-yes">Yes, turn it down</button>
+                  <button type="button" class="pt-textbtn pt-tap" id="turndown-no">Keep the order</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- making or redo: add the final file -->
+            <div class="pt-block" data-for="making">
+              <div class="st-two">
+                <figure class="st-pic">
+                  <div class="print"><img data-f="picked" src="../assets/img/portrait-2.jpg" alt="" width="640" height="800" loading="lazy" decoding="async"></div>
+                  <figcaption class="ba-cap" data-f="picked-label">The photo you picked</figcaption>
+                </figure>
+                <div>
+                  <h3>The final file</h3>
+                  <p class="pt-hint">Add the finished portrait here. The proof is made automatically: a screen-size copy with your little mark in the white border. You upload one file and she sees her proof.</p>
+                  <label class="pt-drop pt-drop-small" id="final-drop" for="final">
+                    <span class="pt-drop-art" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <p>Drop the final file here</p>
+                    <span class="btn btn-line">Choose the file</span>
+                    <input id="final" type="file" accept="image/*">
+                  </label>
+                  <p class="pt-fine" style="margin-top:12px"><button type="button" class="pt-textbtn" id="final-sample" style="font-size:inherit">Prototype: add a sample final file</button></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- proof ready: waiting on her -->
+            <div class="pt-block" data-for="proof">
+              <div class="st-two">
+                <figure class="gilt st-proof">
+                  <div class="gilt-mat"><img data-f="proof" src="../assets/img/portrait-3.jpg" alt="Her proof" width="640" height="800" loading="lazy" decoding="async"><span class="mark">Proof<b>Melanie</b></span></div>
+                </figure>
+                <div>
+                  <h3>With her now</h3>
+                  <p class="pt-hint">She sees this proof on her page, with "I love it" and "Please change something". If she doesn't answer, her finished files go to her on their own in 14<sup class="ast">*</sup> days.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- delivered -->
+            <div class="pt-block" data-for="loved">
+              <h3>Delivered</h3>
+              <div class="st-delivered">
+                <figure class="print"><img data-f="final-color" src="../assets/img/hero-after.jpg" alt="Her portrait in color" width="800" height="1000" loading="lazy" decoding="async"><figcaption>Color</figcaption></figure>
+                <figure class="print is-bw"><img data-f="final-bw" src="../assets/img/hero-after.jpg" alt="Her portrait in black and white" width="800" height="1000" loading="lazy" decoding="async"><figcaption>Black and white</figcaption></figure>
+              </div>
+              <div class="st-track" data-f="track-box">
+                <div class="pt-field">
+                  <label for="tracking">Print tracking number</label>
+                  <input class="pt-input" id="tracking" type="text" inputmode="text" autocomplete="off">
+                </div>
+                <button type="button" class="btn btn-ink" id="tracking-save">Save and tell her</button>
+              </div>
+            </div>
+
+            <p class="pt-say" id="studio-say" role="status" hidden></p>
+
+            <div class="pt-block">
+              <h3>The order</h3>
+              <dl class="pt-facts">
+                <div><dt>Children</dt><dd data-f="kids">1 child</dd></div>
+                <div><dt>Extras</dt><dd data-f="extras">A print from your lab. Christmas frame: Holly wreath.</dd></div>
+                <div><dt>Grandmothers' names</dt><dd data-f="grans">Lolly, Gammie</dd></div>
+                <div><dt>Print address</dt><dd data-f="address">The Hartwell family<br>14 Sample Street<br>Anytown, SC 00000</dd></div>
+              </dl>
+              <p class="pt-fine" style="margin-top:12px" data-f="print-note">When she loves it, order the print from your lab and enter the tracking here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="pt-proto pt-proto-end">
+        <span><b>Prototype.</b> The four families are made up. Melanie's own sample portraits stand in for their photos. Tap a number at the top to see those orders. What the buyer sees is on <a href="my-order.html">her order page</a>.</span>
+        <a href="index.html">All pages</a>
+      </div>
     </div>
   </div>
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="../index.html">Home</a><a href="order.html">Order</a><a href="gift.html">Give a portrait</a><a href="my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="window.html">The window photo</a><a href="course.html">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="studio.html" aria-current="page">Melanie's page</a><a href="index.html">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="../site.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>

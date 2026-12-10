@@ -6,77 +6,98 @@
 <title>Give a portrait | Childhood Heirloom Portraiture (prototype)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213A">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="proto.css">
 </head>
-<body>
+<body class="pt-gift-page">
 <div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
 
-<header class="top" id="top">
+<header class="top site-top" id="top">
   <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
-    <span class="pt-mark" aria-hidden="true"></span>
+    <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
     <a href="order.html">Order</a>
-    <a href="window.html">The window photo</a>
     <a href="gift.html" aria-current="page">Give a portrait</a>
+    <a href="window.html">The window photo</a>
     <a href="course.html">Mini course</a>
     <a href="my-order.html">My order</a>
+    <a class="snav-quiet" href="studio.html">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
 <main>
-  <section class="pt-main pt-noprint">
-    <div class="wrap">
-      <div class="pt-head">
+  <section class="pt-top pt-noprint">
+    <div class="wrap pt-top-grid has-pic">
+      <div>
         <h1>Give a <em>portrait</em></h1>
-        <p class="p-lede">It comes by email, so the post can't make it late. Print the announcement, wrap it, and she sends me her photo whenever she likes.</p>
-      </div>
-
-      <div class="p-steps">
-        <div class="p-step">
-          <div class="n">1</div>
-          <h3>You order</h3>
-          <p>The same heirloom portrait, $129<sup class="ast">*</sup>. Tell me it's a gift on the order form.</p>
+        <p class="p-lede">It comes by email, so the mail can't make it late. Print the announcement, wrap it, and she sends me her photo whenever she likes.</p>
+        <div class="pt-actions">
+          <a class="btn btn-ink btn-big" href="order.html?gift=yes">Give a portrait</a>
+          <a class="go-link" href="#announcement">See the announcement</a>
         </div>
-        <div class="p-step">
-          <div class="n">2</div>
-          <h3>You print and wrap</h3>
-          <p>Your announcement comes by email. Print it, write her name and yours on it, and wrap it.</p>
-        </div>
-        <div class="p-step">
-          <div class="n">3</div>
-          <h3>She sends me her photos</h3>
-          <p>Up to five<sup class="ast">*</sup>. I make the portrait when her photo arrives, and she sees it before it's final.</p>
-        </div>
+        <p class="pt-soft pt-small-top">Until a photo is sent, you can have your money back.</p>
       </div>
-
-      <div class="pt-actions">
-        <a class="btn btn-ink btn-big" href="order.html?gift=yes">Give a portrait</a>
-        <span class="pt-soft">Until a photo is sent, you can have your money back.</span>
-      </div>
+      <figure class="pt-top-pic">
+        <div class="gilt"><div class="gilt-mat"><img src="../assets/img/portrait-3.jpg" alt="Sample portrait by Melanie: a baby with soft curls in white" width="640" height="800" decoding="async"></div></div>
+      </figure>
     </div>
   </section>
 
-  <section class="band band-sky" id="announcement">
+  <section class="pt-main pt-noprint">
+    <div class="wrap">
+      <h2 class="pt-steps-h">How the gift <em>works</em></h2>
+      <ol class="pt-steps">
+        <li class="p-step">
+          <div class="n">1</div>
+          <h3>You order</h3>
+          <p>The same heirloom portrait, $129<sup class="ast">*</sup>. Tell me it's a gift on the order form.</p>
+        </li>
+        <li class="p-step">
+          <div class="n">2</div>
+          <h3>You print and wrap</h3>
+          <p>Your announcement comes by email. Print it, write her name and yours on it, and wrap it.</p>
+        </li>
+        <li class="p-step">
+          <div class="n">3</div>
+          <h3>She sends me her photos</h3>
+          <p>Up to five<sup class="ast">*</sup>. I make the portrait when her photo arrives, and she sees it before it's final.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-sky pt-announce" id="announcement">
     <div class="wrap narrow">
       <h2 class="center pt-noprint">The <em>announcement</em></h2>
       <p class="sub center pt-noprint">One page to print and wrap. Write her name and yours on it.</p>
 
       <div class="pt-cardwrap">
         <article class="pt-card" id="card" aria-label="The gift announcement">
+          <span class="pt-card-corner tl" aria-hidden="true"></span><span class="pt-card-corner tr" aria-hidden="true"></span><span class="pt-card-corner bl" aria-hidden="true"></span><span class="pt-card-corner br" aria-hidden="true"></span>
+          <img class="pt-card-mark" src="../assets/icon-96.png" width="56" height="56" alt="">
           <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
           <div class="pt-write"><div><span>For</span><i></i></div></div>
           <h2>A portrait of your little one, made by Melanie</h2>
           <p>It's all paid for. I make it from a photo you already have, in color and in black and white, ready to frame.</p>
-          <hr class="pt-rule">
+          <div class="orn" aria-hidden="true"><i></i></div>
           <p class="how">How to send your photo</p>
-          <p style="margin-top:8px">Open your gift link on your phone and add up to five<sup class="ast">*</sup> photos. A clear one, in soft light, where I can see your little one's face. I'll choose the one that will make the best portrait.</p>
+          <p class="pt-card-tight">Open your gift link on your phone and add up to five<sup class="ast">*</sup> photos. A clear one, in soft light, where I can see your little one's face. I'll choose the one that will make the best portrait.</p>
           <p class="slot">Your gift link is printed here<sup class="ast">*</sup></p>
           <p>You see it before it's final, and I redo it until you love it.</p>
           <div class="pt-write"><div><span>With love from</span><i></i></div></div>
@@ -97,13 +118,27 @@
   </section>
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="../index.html">Home</a><a href="order.html">Order</a><a href="gift.html" aria-current="page">Give a portrait</a><a href="my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="window.html">The window photo</a><a href="course.html">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="studio.html">Melanie's page</a><a href="index.html">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="../site.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>

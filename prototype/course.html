@@ -6,104 +6,121 @@
 <title>My mini course | Childhood Heirloom Portraiture (prototype)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213A">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="proto.css">
 </head>
 <body>
 <div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
 
-<header class="top" id="top">
+<header class="top site-top" id="top">
   <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
-    <span class="pt-mark" aria-hidden="true"></span>
+    <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
     <a href="order.html">Order</a>
-    <a href="window.html">The window photo</a>
     <a href="gift.html">Give a portrait</a>
+    <a href="window.html">The window photo</a>
     <a href="course.html" aria-current="page">Mini course</a>
     <a href="my-order.html">My order</a>
+    <a class="snav-quiet" href="studio.html">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
-<main class="pt-main">
-  <div class="wrap" id="course">
-
-    <div class="pt-proto pt-switch" id="view-switch">
-      <b>Prototype:</b> show this page as...
-      <div class="pt-switch-row">
-        <button type="button" data-view="in" aria-pressed="true">Signed in</button>
-        <button type="button" data-view="out" aria-pressed="false">Signed out</button>
+<main id="course">
+  <section class="pt-top">
+    <div class="wrap">
+      <div class="pt-proto pt-switch" id="view-switch">
+        <b>Prototype:</b> show this page as...
+        <div class="pt-switch-row">
+          <button type="button" data-view="in" aria-pressed="true">Signed in</button>
+          <button type="button" data-view="out" aria-pressed="false">Signed out</button>
+        </div>
       </div>
-    </div>
-
-    <!-- Signed in -->
-    <div data-view-panel="in">
-      <div class="pt-head">
+      <div data-view-panel="in">
         <h1>My mini <em>course</em></h1>
         <p class="p-lede">Welcome! I'm so glad you're here. Four short modules, so you can make the next portrait yourself. Start with the first lesson.</p>
       </div>
-
-      <div class="pt-course">
-        <div class="pt-watch">
-          <div class="pt-player">
-            <button type="button" class="pt-play" id="play" aria-label="Play the lesson"></button>
-            <span>Lesson video</span>
-          </div>
-          <div class="pt-now">
-            <span class="p-tag" id="now-module">Camera Settings</span>
-            <h2 id="now-title">Welcome<sup class="ast">*</sup></h2>
-          </div>
-          <div class="pt-rows">
-            <div class="pt-row">
-              <div><h3>Download the guide</h3><p>My pages for all four modules, to keep beside you</p></div>
-              <a href="#" data-nofile>Download</a>
-            </div>
-          </div>
-          <p class="sub"><a class="pt-link" href="#" data-nofile>Get the Childhood Heirloom app</a></p>
-          <p class="pt-say" id="nofile-say" role="status" hidden>Prototype: there is nothing behind this yet.</p>
-        </div>
-
-        <div id="modules">
-          <section class="pt-module">
-            <span class="p-tag">Module 1</span>
-            <h3>Camera Settings</h3>
-            <button type="button" class="pt-lesson is-open is-watched" data-module="Camera Settings" aria-current="true"><span class="tick"></span><span class="t">Welcome<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-            <button type="button" class="pt-lesson" data-module="Camera Settings"><span class="tick"></span><span class="t">Getting your phone ready<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-          </section>
-          <section class="pt-module">
-            <span class="p-tag">Module 2</span>
-            <h3>Finding the Light</h3>
-            <button type="button" class="pt-lesson" data-module="Finding the Light"><span class="tick"></span><span class="t">The window<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-            <button type="button" class="pt-lesson" data-module="Finding the Light"><span class="tick"></span><span class="t">Lamps and overhead lights off<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-            <button type="button" class="pt-lesson" data-module="Finding the Light"><span class="tick"></span><span class="t">Where to hold your phone<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-          </section>
-          <section class="pt-module">
-            <span class="p-tag">Module 3</span>
-            <h3>Capturing Magic</h3>
-            <button type="button" class="pt-lesson" data-module="Capturing Magic"><span class="tick"></span><span class="t">A sweet white or pastel outfit<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-            <button type="button" class="pt-lesson" data-module="Capturing Magic"><span class="tick"></span><span class="t">From the elbows up<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-            <button type="button" class="pt-lesson" data-module="Capturing Magic"><span class="tick"></span><span class="t">Choosing the photo<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-          </section>
-          <section class="pt-module">
-            <span class="p-tag">Module 4</span>
-            <h3>Easy Editing</h3>
-            <button type="button" class="pt-lesson" data-module="Easy Editing"><span class="tick"></span><span class="t">Your first portrait in the app<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-            <button type="button" class="pt-lesson" data-module="Easy Editing"><span class="tick"></span><span class="t">Color and black and white<sup class="ast">*</sup></span><span class="min">[min]</span></button>
-          </section>
-        </div>
+      <div data-view-panel="out" class="center" hidden>
+        <h1>My mini <em>course</em></h1>
+        <p class="p-lede pt-center">Enter your email and I'll send you a link.</p>
       </div>
     </div>
+  </section>
 
-    <!-- Signed out -->
-    <div data-view-panel="out" hidden>
-      <div class="pt-head center">
-        <h1>My mini <em>course</em></h1>
-        <p class="p-lede">Enter your email and I'll send you a link.</p>
+  <div class="pt-main">
+    <div class="wrap">
+
+      <!-- Signed in -->
+      <div data-view-panel="in">
+        <div class="pt-course">
+          <div class="pt-watch">
+            <div class="pt-player">
+              <button type="button" class="pt-play" id="play" aria-label="Play the lesson"></button>
+              <span>Lesson video</span>
+            </div>
+            <div class="pt-now">
+              <h2 id="now-title">Welcome<sup class="ast">*</sup></h2>
+              <p class="pt-now-mod">From <span id="now-module">Camera Settings</span></p>
+            </div>
+            <div class="pt-rows">
+              <div class="pt-row">
+                <span class="pt-row-pic is-doc" aria-hidden="true"></span>
+                <div><h3>Download the guide</h3><p>My pages for all four modules, to keep beside you</p></div>
+                <a href="#" data-nofile>Download</a>
+              </div>
+              <div class="pt-row">
+                <span class="pt-row-pic is-app"><img src="../assets/icon-96.png" alt="" width="96" height="96" loading="lazy"></span>
+                <div><h3>The Childhood Heirloom app</h3><p>Make the next portrait yourself, on your phone</p></div>
+                <a href="#" data-nofile>Get the app</a>
+              </div>
+            </div>
+            <p class="pt-say" id="nofile-say" role="status" hidden>Prototype: there is nothing behind this yet.</p>
+          </div>
+
+          <div id="modules">
+            <section class="pt-module">
+              <h3><span class="pt-mod-n"><span class="sr">Module </span>1</span>Camera Settings</h3>
+              <button type="button" class="pt-lesson is-open is-watched" data-module="Camera Settings" aria-current="true"><span class="tick"></span><span class="t">Welcome<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+              <button type="button" class="pt-lesson" data-module="Camera Settings"><span class="tick"></span><span class="t">Getting your phone ready<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+            </section>
+            <section class="pt-module">
+              <h3><span class="pt-mod-n"><span class="sr">Module </span>2</span>Finding the Light</h3>
+              <button type="button" class="pt-lesson" data-module="Finding the Light"><span class="tick"></span><span class="t">The window<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+              <button type="button" class="pt-lesson" data-module="Finding the Light"><span class="tick"></span><span class="t">Lamps and overhead lights off<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+              <button type="button" class="pt-lesson" data-module="Finding the Light"><span class="tick"></span><span class="t">Where to hold your phone<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+            </section>
+            <section class="pt-module">
+              <h3><span class="pt-mod-n"><span class="sr">Module </span>3</span>Capturing Magic</h3>
+              <button type="button" class="pt-lesson" data-module="Capturing Magic"><span class="tick"></span><span class="t">A sweet white or pastel outfit<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+              <button type="button" class="pt-lesson" data-module="Capturing Magic"><span class="tick"></span><span class="t">From the elbows up<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+              <button type="button" class="pt-lesson" data-module="Capturing Magic"><span class="tick"></span><span class="t">Choosing the photo<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+            </section>
+            <section class="pt-module">
+              <h3><span class="pt-mod-n"><span class="sr">Module </span>4</span>Easy Editing</h3>
+              <button type="button" class="pt-lesson" data-module="Easy Editing"><span class="tick"></span><span class="t">Your first portrait in the app<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+              <button type="button" class="pt-lesson" data-module="Easy Editing"><span class="tick"></span><span class="t">Color and black and white<sup class="ast">*</sup></span><span class="min">[min]</span></button>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signed out -->
+      <div data-view-panel="out" hidden>
         <form class="pt-signin" id="signin" novalidate>
           <div class="pt-field">
             <label for="signin-email">Your email</label>
@@ -114,22 +131,36 @@
           <p class="pt-hint center" style="margin-top:18px">No password to remember. Use the email you ordered with.</p>
         </form>
       </div>
-    </div>
 
-    <div class="pt-proto pt-proto-end">
-      <span><b>Prototype.</b> Tap a lesson to open it. The play button marks it watched. Lesson titles are samples and minutes are not set.</span>
-      <a href="index.html">All pages</a>
+      <div class="pt-proto pt-proto-end">
+        <span><b>Prototype.</b> Tap a lesson to open it. The play button marks it watched. Lesson titles are samples and minutes are not set.</span>
+        <a href="index.html">All pages</a>
+      </div>
     </div>
   </div>
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="../index.html">Home</a><a href="order.html">Order</a><a href="gift.html">Give a portrait</a><a href="my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="window.html">The window photo</a><a href="course.html" aria-current="page">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="studio.html">Melanie's page</a><a href="index.html">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="../site.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>

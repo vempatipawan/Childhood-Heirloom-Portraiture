@@ -1,5 +1,6 @@
 /* Childhood Heirloom Portraiture: prototype pages.
    Plain JavaScript, no libraries. Each block runs only on the page that has its elements.
+   The menu, the before and after and the color switch are in ../site.js.
    Nothing here saves, sends or charges anything. */
 (function () {
   'use strict';
@@ -11,6 +12,8 @@
     var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(window.location.search);
     return m ? decodeURIComponent(m[1]) : '';
   }
+  var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var IMG = '../assets/img/';
 
   /* Links and downloads that have nothing behind them yet */
   $$('[data-nofile]').forEach(function (a) {
@@ -63,8 +66,6 @@
 
       var gift = isGift();
       show($('#gift-note'), gift);
-      show($('#parent-group'), !gift);
-      show($('#parent-line'), $('input[name="parent"]:checked', form).value === 'no');
       pay.setAttribute('href', gift ? 'gift.html#announcement' : 'photos.html');
     }
 
@@ -78,7 +79,7 @@
     addGran.addEventListener('click', function () {
       var next = $('#grans .pt-field[hidden]');
       if (next) { next.hidden = false; $('input', next).focus(); }
-      if (!$('#grans .pt-field[hidden]')) addGran.hidden = true;
+      if (!$('#grans .pt-field[hidden]')) { addGran.hidden = true; }
     });
 
     if (param('gift') === 'yes') $('input[name="gift"][value="yes"]', form).checked = true;
@@ -96,6 +97,33 @@
 
   /* ---------- photos.html ---------- */
   (function photos() {
+    /* the moment she arrives from paying: a soft fall of gold, once, settled within about two seconds */
+    var sky = $('#confetti');
+    if (sky && !still) {
+      var colors = ['#c9a55a', '#e6cf96', '#f3e3b3', '#b08a3e', '#ffffff'];
+      var h = sky.offsetHeight || 420;
+      var n = window.innerWidth < 600 ? 26 : 44;
+      for (var i = 0; i < n; i++) {
+        var f = document.createElement('i');
+        var leaf = Math.random() < 0.45;
+        var size = 4 + Math.random() * 6;
+        f.className = 'pt-fleck';
+        f.style.left = (Math.random() * 100).toFixed(2) + '%';
+        f.style.width = (leaf ? size * 0.55 : size).toFixed(1) + 'px';
+        f.style.height = (leaf ? size * 1.6 : size).toFixed(1) + 'px';
+        f.style.borderRadius = leaf ? '1px' : '50%';
+        f.style.background = colors[i % colors.length];
+        if (colors[i % colors.length] === '#ffffff') f.style.boxShadow = '0 0 0 1px rgba(201,165,90,.5)';
+        f.style.setProperty('--d', (1.25 + Math.random() * 0.55).toFixed(2) + 's');
+        f.style.setProperty('--delay', (Math.random() * 0.35).toFixed(2) + 's');
+        f.style.setProperty('--fall', Math.round(h * (0.55 + Math.random() * 0.45)) + 'px');
+        f.style.setProperty('--dx', Math.round(-40 + Math.random() * 80) + 'px');
+        f.style.setProperty('--rot', Math.round(-260 + Math.random() * 520) + 'deg');
+        sky.appendChild(f);
+      }
+      setTimeout(function () { sky.innerHTML = ''; }, 2300);
+    }
+
     var drop = $('#drop');
     var tiles = $('#tiles');
     if (!drop || !tiles) return;
@@ -253,7 +281,7 @@
         $('#now-module').textContent = lesson.getAttribute('data-module');
         $('#now-title').innerHTML = $('.t', lesson).innerHTML;
         if (window.matchMedia('(max-width: 979px)').matches) {
-          $('.pt-player', root).scrollIntoView({ block: 'center' });
+          $('.pt-player', root).scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
         }
       });
     });
@@ -268,33 +296,116 @@
     });
   })();
 
-  /* ---------- studio.html ---------- */
+  /* ---------- studio.html: Melanie's dashboard ---------- */
   (function studio() {
     var root = $('#studio');
     if (!root) return;
 
+    var panes = $('#studio-panes');
     var orders = $$('.pt-order', root);
-    var tiles = $$('#studio-tiles .pt-tile');
+    var tilesBox = $('#studio-tiles');
     var say = $('#studio-say');
-    var finalSay = $('#final-say');
+    var detail = $('#detail');
     var current = orders[0];
+    var wide = window.matchMedia('(min-width: 1000px)');
+    var LABEL = { photos: 'New photos to look at', making: 'Proofs to make', proof: 'Waiting on the family', loved: 'Delivered' };
+
+    /* a greeting for the time of day */
+    var hour = new Date().getHours();
+    $('#hello').textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
 
     function field(name) { return $('[data-f="' + name + '"]', root); }
-    function tell(el, text) { el.textContent = text; show(el, true); }
+    function tell(text) { say.textContent = text; show(say, true); }
+    function byFamily(name) { return orders.filter(function (o) { return o.getAttribute('data-family') === name; })[0]; }
 
-    function setRowState(state) {
-      current.setAttribute('data-state', state);
-      $('.st', current).textContent = state;
-      field('state').textContent = state;
+    /* the numbers at the top and the list of what needs her today */
+    function recount() {
+      ['photos', 'making', 'proof', 'loved'].forEach(function (key) {
+        var n = orders.filter(function (o) { return o.getAttribute('data-key') === key; }).length;
+        $$('[data-count="' + key + '"]', root).forEach(function (el) { el.textContent = String(n); });
+      });
+      var open = 0;
+      $$('#todo li', root).forEach(function (li) {
+        var o = byFamily(li.getAttribute('data-family'));
+        var done = !o || o.getAttribute('data-key') !== li.getAttribute('data-need') || o.getAttribute('data-done') === 'true';
+        li.classList.toggle('is-done', done);
+        var when = $('.st-when', li);
+        if (done) { when.textContent = 'Done'; when.classList.remove('is-soon'); } else { open++; }
+      });
+      show($('#alldone'), open === 0);
     }
 
-    function open(order, moveFocus) {
+    function setRow(key, label) {
+      current.setAttribute('data-key', key);
+      current.setAttribute('data-state', label);
+      var pill = $('.pill', current);
+      pill.setAttribute('data-key', key);
+      pill.textContent = label;
+      var p = field('pill');
+      p.setAttribute('data-key', key);
+      p.textContent = label;
+      if (key !== 'photos' && key !== 'making') { $('.days', current).innerHTML = ''; field('days-line').innerHTML = ''; }
+      sections(key);
+      recount();
+    }
+
+    function sections(key) {
+      $$('[data-for]', root).forEach(function (s) { s.hidden = s.getAttribute('data-for') !== key; });
+    }
+
+    function pictures(order) {
+      var list = (order.getAttribute('data-photos') || '').split(',').filter(Boolean);
+      tilesBox.innerHTML = '';
+      list.forEach(function (item, i) {
+        var bits = item.split('|');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'st-ph';
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', 'Photo ' + (i + 1));
+        var img = document.createElement('img');
+        img.src = IMG + bits[0];
+        img.alt = '';
+        img.width = 640; img.height = 800;
+        img.loading = 'lazy'; img.decoding = 'async';
+        if (bits[1]) img.className = bits[1];
+        var n = document.createElement('span');
+        n.className = 'n';
+        n.textContent = String(i + 1);
+        b.appendChild(img);
+        b.appendChild(n);
+        b.addEventListener('click', function () {
+          $$('.st-ph', tilesBox).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          show(say, false);
+        });
+        tilesBox.appendChild(b);
+      });
+      var portrait = order.getAttribute('data-portrait');
+      var picked = portrait || (list[0] || '').split('|')[0];
+      if (picked) {
+        field('picked').src = IMG + picked;
+        field('picked').alt = order.getAttribute('data-portrait-label') || 'The photo you picked';
+      }
+      field('picked-label').textContent = order.getAttribute('data-portrait-label') || 'The photo you picked';
+      if (portrait) {
+        field('proof').src = IMG + portrait;
+        field('final-color').src = IMG + portrait;
+        field('final-bw').src = IMG + portrait;
+      }
+      var face = field('face');
+      face.src = IMG + order.getAttribute('data-face');
+    }
+
+    function open(order, fromTap) {
       current = order;
       orders.forEach(function (o) { if (o === order) o.setAttribute('aria-current', 'true'); else o.removeAttribute('aria-current'); });
+      var key = order.getAttribute('data-key');
       field('family').textContent = order.getAttribute('data-family');
-      field('state').textContent = order.getAttribute('data-state');
+      var p = field('pill');
+      p.textContent = order.getAttribute('data-state');
+      p.setAttribute('data-key', key);
       var days = order.getAttribute('data-days');
-      field('days-line').innerHTML = days ? ' · proof due in ' + days + '<sup class="ast">*</sup> days' : '';
+      field('days-line').innerHTML = days ? ' Proof due in ' + days + '<sup class="ast">*</sup> days' : '';
       field('next').textContent = order.getAttribute('data-next');
       var ask = order.getAttribute('data-ask');
       field('ask').textContent = ask || '';
@@ -313,65 +424,119 @@
       } else {
         dd.textContent = 'No print in this order';
       }
-      show(field('print-note'), !!address);
+      show(field('print-note'), !!address && key !== 'loved');
+      show(field('track-box'), !!address);
 
-      tiles.forEach(function (t) { t.setAttribute('aria-pressed', 'false'); });
+      pictures(order);
+      sections(key);
       show($('#retake-box'), false);
       show($('#turndown-box'), false);
       show(say, false);
-      show(finalSay, false);
-      root.classList.add('is-detail');
-      if (moveFocus) window.scrollTo(0, 0);
+      panes.classList.add('is-detail');
+      if (fromTap) {
+        if (wide.matches) {
+          var r = detail.getBoundingClientRect();
+          if (r.top < 0 || r.top > window.innerHeight * 0.6) detail.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+        } else {
+          window.scrollTo(0, panes.getBoundingClientRect().top + window.pageYOffset - 90);
+        }
+        detail.focus({ preventScroll: true });
+      }
     }
 
     orders.forEach(function (o) { o.addEventListener('click', function () { open(o, true); }); });
-    $('#back').addEventListener('click', function () { root.classList.remove('is-detail'); window.scrollTo(0, 0); });
-
-    tiles.forEach(function (t) {
-      t.addEventListener('click', function () {
-        tiles.forEach(function (x) { x.setAttribute('aria-pressed', String(x === t)); });
-        show(say, false);
+    $$('[data-open]', root).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var o = byFamily(b.getAttribute('data-open'));
+        if (o) { clearFilter(); open(o, true); }
       });
     });
+    $('#back').addEventListener('click', function () {
+      panes.classList.remove('is-detail');
+      window.scrollTo(0, panes.getBoundingClientRect().top + window.pageYOffset - 90);
+      if (current) current.focus({ preventScroll: true });
+    });
 
-    function chosen() { return tiles.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0]; }
+    /* the numbers at the top filter the orders */
+    var stats = $$('.st-stat', root);
+    function clearFilter() {
+      stats.forEach(function (s) { s.setAttribute('aria-pressed', 'false'); });
+      orders.forEach(function (o) { o.parentNode.hidden = false; });
+      show($('#filter-line'), false);
+    }
+    stats.forEach(function (s) {
+      s.addEventListener('click', function () {
+        var key = s.getAttribute('data-filter');
+        if (s.getAttribute('aria-pressed') === 'true') { clearFilter(); return; }
+        stats.forEach(function (x) { x.setAttribute('aria-pressed', String(x === s)); });
+        var first = null;
+        orders.forEach(function (o) {
+          var match = o.getAttribute('data-key') === key;
+          o.parentNode.hidden = !match;
+          if (match && !first) first = o;
+        });
+        $('#filter-name').textContent = 'Showing: ' + LABEL[key] + '.';
+        show($('#filter-line'), true);
+        if (first && wide.matches) open(first, false);
+        if (!wide.matches) panes.classList.remove('is-detail');
+        $('.st-orders', root).scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
+      });
+    });
+    $('#filter-clear').addEventListener('click', clearFilter);
+
+    function chosen() { return $$('.st-ph', tilesBox).filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0]; }
 
     $('#pick').addEventListener('click', function () {
       var t = chosen();
-      if (!t) { tell(say, 'Tap a photo first.'); return; }
-      setRowState('Making');
-      tell(say, 'Photo ' + $('.n', t).textContent + ' is picked. She is told which one, and her proof date.');
+      if (!t) { tell('Tap a photo first.'); return; }
+      var img = $('img', t).getAttribute('src').replace(IMG, '');
+      current.setAttribute('data-portrait-label', 'The photo you picked');
+      field('picked').src = IMG + img;
+      field('picked-label').textContent = 'The photo you picked';
+      field('next').textContent = 'Make the portrait in the app, then add the final file below.';
+      setRow('making', 'Making');
+      tell('Photo ' + $('.n', t).textContent + ' is picked. She is told which one, and her proof date.');
     });
 
     $('#retake').addEventListener('click', function () {
       var box = $('#retake-box');
       box.hidden = !box.hidden;
+      this.setAttribute('aria-expanded', String(!box.hidden));
       show($('#turndown-box'), false);
       show(say, false);
       if (!box.hidden) $('#retake-tip').focus();
     });
     $('#retake-send').addEventListener('click', function () {
       show($('#retake-box'), false);
-      setRowState('Retake asked');
-      tell(say, 'Sent. The order waits for her new photo.');
+      current.setAttribute('data-done', 'true');
+      $('.pill', current).textContent = 'Retake asked';
+      field('pill').textContent = 'Retake asked';
+      recount();
+      tell('Sent. The order waits for her new photo.');
     });
 
     $('#turndown').addEventListener('click', function () {
       var box = $('#turndown-box');
       box.hidden = !box.hidden;
+      this.setAttribute('aria-expanded', String(!box.hidden));
       show($('#retake-box'), false);
       show(say, false);
     });
     $('#turndown-no').addEventListener('click', function () { show($('#turndown-box'), false); });
     $('#turndown-yes').addEventListener('click', function () {
       show($('#turndown-box'), false);
-      setRowState('Turned down');
-      tell(say, 'Turned down. Her payment is on its way back to her.');
+      setRow('closed', 'Turned down');
+      tell('Turned down. Her payment is on its way back to her.');
     });
 
     function finalAdded(name) {
-      setRowState('Proof ready');
-      tell(finalSay, name + ' is in. Her proof was made from it and she has been told it is ready.');
+      var portrait = current.getAttribute('data-portrait') || 'hero-after.jpg';
+      if (portrait === 'hero-before.jpg') portrait = 'hero-after.jpg';
+      current.setAttribute('data-portrait', portrait);
+      field('proof').src = IMG + portrait;
+      field('next').textContent = 'Her proof is with her. Nothing for you to do until she answers.';
+      setRow('proof', 'Proof ready');
+      tell(name + ' is in. Her proof was made from it and she has been told it is ready.');
     }
     var input = $('#final');
     input.addEventListener('change', function () {
@@ -388,10 +553,21 @@
     fd.addEventListener('drop', function (e) {
       if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) finalAdded(e.dataTransfer.files[0].name);
     });
-    $('#final-sample').addEventListener('click', function () { finalAdded('hartwell-final.jpg'.replace('hartwell', current.getAttribute('data-family').toLowerCase())); });
+    $('#final-sample').addEventListener('click', function () { finalAdded(current.getAttribute('data-family').toLowerCase() + '-final.jpg'); });
 
-    /* wide screens start with the first order open; phones start on the list */
+    $('#tracking-save').addEventListener('click', function () {
+      var v = $('#tracking').value.trim();
+      if (!v) { tell('Add the tracking number first.'); $('#tracking').focus(); return; }
+      current.setAttribute('data-done', 'true');
+      recount();
+      tell('Saved. She is told her print is on its way, with the tracking.');
+    });
+
+    /* wide screens start with the first order open; phones and iPads start on the list */
     open(orders[0], false);
-    if (window.matchMedia('(max-width: 759px)').matches) root.classList.remove('is-detail');
+    if (!wide.matches) panes.classList.remove('is-detail');
+    var onWide = function () { if (wide.matches) { panes.classList.add('is-detail'); } };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    recount();
   })();
 })();

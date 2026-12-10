@@ -6,72 +6,131 @@
 <title>The two-minute window photo | Childhood Heirloom Portraiture (prototype)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213A">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="proto.css">
 </head>
 <body>
 <div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
 
-<header class="top" id="top">
+<header class="top site-top" id="top">
   <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
-    <span class="pt-mark" aria-hidden="true"></span>
+    <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
     <a href="order.html">Order</a>
-    <a href="window.html" aria-current="page">The window photo</a>
     <a href="gift.html">Give a portrait</a>
+    <a href="window.html" aria-current="page">The window photo</a>
     <a href="course.html">Mini course</a>
     <a href="my-order.html">My order</a>
+    <a class="snav-quiet" href="studio.html">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
-<main class="pt-main">
-  <article class="wrap narrow pt-read">
-    <h1>The two-minute <em>window photo</em></h1>
-    <p class="p-lede">Not sure you have the photo? Here is how to take it at a window, in two minutes. Phone photos are perfect.</p>
-
-    <h2 class="pt-label">At the window</h2>
-    <ol class="pt-guide">
-      <li><span class="n">1</span><p>Turn your little one at a <span class="pt-nb">45-degree</span> angle to a <span class="pt-nb">well-lit</span> window, about an arm's length away.</p></li>
-      <li><span class="n">2</span><p>Turn off the lamps and overhead lights.</p></li>
-      <li><span class="n">3</span><p>Hold your phone at eye level or just slightly above.</p></li>
-    </ol>
-
-    <h2 class="pt-label">What to wear</h2>
-    <p class="pt-big">A sweet white or pastel outfit.</p>
-
-    <h2 class="pt-label">How close</h2>
-    <p class="pt-big">From the elbows up is ideal.</p>
-
-    <h2 class="pt-label">Which one to send</h2>
-    <p class="pt-big">Pick the photo where you can see your little one's face.</p>
-    <p class="pt-body">A clear one, in soft light. Can't choose? Send me up to five<sup class="ast">*</sup> and I'll choose. If none will do, I'll tell you exactly what to retake.</p>
-
-    <hr class="pt-rule" style="margin-top:56px">
-    <h2>Try it today and see what you get!</h2>
-    <div class="pt-actions">
-      <a class="btn btn-ink btn-big" href="order.html">Start my portrait</a>
+<main>
+  <section class="pt-top">
+    <div class="wrap narrow">
+      <h1>The two-minute <em>window photo</em></h1>
+      <p class="p-lede">Not sure you have the photo? Here is how to take it at a window, in two minutes. Phone photos are perfect.</p>
     </div>
+  </section>
 
-    <div class="pt-proto pt-proto-end">
+  <div class="pt-main">
+    <article class="wrap narrow pt-read">
+      <h2 class="pt-label">At the window</h2>
+      <ol class="pt-guide">
+        <li><span class="n">1</span><p>Turn your little one at a <span class="pt-nb">45-degree</span> angle to a <span class="pt-nb">well-lit</span> window, about an arm's length away.</p></li>
+        <li><span class="n">2</span><p>Turn off the lamps and overhead lights.</p></li>
+        <li><span class="n">3</span><p>Hold your phone at eye level or just slightly above.</p></li>
+      </ol>
+
+      <div class="pt-read-grid">
+        <div>
+          <h2 class="pt-label">What to wear</h2>
+          <p class="pt-big">A sweet white or pastel outfit.</p>
+        </div>
+        <div>
+          <h2 class="pt-label">How close</h2>
+          <p class="pt-big">From the elbows up is ideal.</p>
+        </div>
+      </div>
+
+      <h2 class="pt-label">Which one to send</h2>
+      <p class="pt-big">Pick the photo where you can see your little one's face.</p>
+      <p class="pt-body">A clear one, in soft light. Can't choose? Send me up to five<sup class="ast">*</sup> and I'll choose. If none will do, I'll tell you exactly what to retake.</p>
+    </article>
+  </div>
+
+  <section class="band band-sky">
+    <div class="wrap pt-try">
+      <div>
+        <h2>Try it today and see what you get!</h2>
+        <div class="orn left" aria-hidden="true"><i></i></div>
+        <div class="pt-actions">
+          <a class="btn btn-ink btn-big" href="order.html">Start my portrait</a>
+        </div>
+      </div>
+      <div class="ba">
+        <div class="print">
+          <div class="compare" style="--pos:50%">
+            <img class="compare-img" src="../assets/img/hero-after.jpg" alt="The finished heirloom portrait: a little girl in a pink smocked dress on a soft white vignette" width="800" height="1000" loading="lazy" decoding="async">
+            <div class="compare-before">
+              <img class="compare-img" src="../assets/img/hero-before.jpg" alt="The phone photo it started from: the same girl on a sofa with her mother" width="800" height="1000" loading="lazy" decoding="async">
+            </div>
+            <span class="tag tag-before">Before</span>
+            <span class="tag tag-after">After</span>
+            <div class="compare-line" aria-hidden="true"><span class="compare-knob"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the phone photo and the finished portrait">
+          </div>
+        </div>
+        <p class="ba-cap">Drag to compare</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap narrow">
+    <div class="pt-proto pt-proto-end pt-proto-pad">
       <span><b>Prototype.</b> Open to anyone, with no email asked. Every line of advice here is Melanie's own wording.</span>
       <a href="index.html">All pages</a>
     </div>
-  </article>
+  </div>
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="../index.html">Home</a><a href="order.html">Order</a><a href="gift.html">Give a portrait</a><a href="my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="window.html" aria-current="page">The window photo</a><a href="course.html">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="studio.html">Melanie's page</a><a href="index.html">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="../site.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>

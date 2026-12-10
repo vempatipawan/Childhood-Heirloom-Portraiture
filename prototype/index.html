@@ -6,102 +6,131 @@
 <title>Prototype map | Childhood Heirloom Portraiture</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213A">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="proto.css">
 </head>
 <body>
 <div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
 
-<header class="top" id="top">
+<header class="top site-top" id="top">
   <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
-    <span class="pt-mark" aria-hidden="true"></span>
+    <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
     <a href="order.html">Order</a>
-    <a href="window.html">The window photo</a>
     <a href="gift.html">Give a portrait</a>
+    <a href="window.html">The window photo</a>
     <a href="course.html">Mini course</a>
     <a href="my-order.html">My order</a>
+    <a class="snav-quiet" href="studio.html">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
-<main class="pt-main">
-  <div class="wrap">
-    <div class="pt-head">
+<main>
+  <section class="pt-top">
+    <div class="wrap">
       <h1>Prototype <em>map</em></h1>
-      <p class="p-lede">The pages behind the home page, to tap through and see how the site will look and work. Nothing is saved, sent or charged.</p>
+      <p class="p-lede">The pages behind the home page, to tap through and see how the site will look and work. Every page also has the menu at the top and the links at the foot. Nothing is saved, sent or charged.</p>
       <div class="pt-live">
         <span>The home page is live and approved.</span>
-        <a class="pt-link" href="../index.html">Open the home page</a>
+        <a class="go-link" href="../index.html">Open the home page</a>
       </div>
     </div>
+  </section>
 
-    <span class="p-tag">What a buyer sees</span>
-    <div class="pt-map">
-      <a class="p-step" href="order.html">
-        <div class="n">1</div>
-        <h3>The order form</h3>
-        <p>One short form: a gift or not, how many children, a print, a Christmas frame, the grandmothers' names, a code. The total adds up as she chooses.</p>
-        <span class="go">Open order.html</span>
-      </a>
-      <a class="p-step" href="photos.html">
-        <div class="n">2</div>
-        <h3>Thank you, send your photos</h3>
-        <p>Where she lands after paying. She adds up to five<sup class="ast">*</sup> photos, with Melanie's window guide beside them.</p>
-        <span class="go">Open photos.html</span>
-      </a>
-      <a class="p-step" href="my-order.html">
-        <div class="n">3</div>
-        <h3>Her order page</h3>
-        <p>Where she follows her order. A switcher at the top shows each of its six states, from waiting for photos to the proof, a redo and her files.</p>
-        <span class="go">Open my-order.html</span>
-      </a>
-      <a class="p-step" href="gift.html">
-        <div class="n">4</div>
-        <h3>The gift</h3>
-        <p>Buying a portrait for someone else, and the announcement she prints and wraps. The print button prints only the announcement.</p>
-        <span class="go">Open gift.html</span>
-      </a>
-      <a class="p-step" href="window.html">
-        <div class="n">5</div>
-        <h3>The window photo</h3>
-        <p>The two-minute lesson as a reading page, in Melanie's own wording. Open to anyone.</p>
-        <span class="go">Open window.html</span>
-      </a>
-      <a class="p-step" href="course.html">
-        <div class="n">6</div>
-        <h3>The mini course</h3>
-        <p>Four modules of video lessons for a signed-in buyer, the guide to download and a link to the app. A switcher shows the signed-out view.</p>
-        <span class="go">Open course.html</span>
-      </a>
+  <div class="pt-main">
+    <div class="wrap">
+      <h2 class="pt-maph">What a buyer sees</h2>
+      <div class="pt-map">
+        <a class="p-step" href="order.html">
+          <div class="n">1</div>
+          <h3>The order form</h3>
+          <p>One short form: a gift or not, how many children, a print, a Christmas frame, the grandmothers' names, a code. The total adds up as she chooses.</p>
+          <span class="go">Open the order form</span>
+        </a>
+        <a class="p-step" href="photos.html">
+          <div class="n">2</div>
+          <h3>Thank you, send your photos</h3>
+          <p>Where she lands after paying, with a little fall of gold. She adds up to five<sup class="ast">*</sup> photos, with Melanie's window guide beside them.</p>
+          <span class="go">Open the thank-you page</span>
+        </a>
+        <a class="p-step" href="my-order.html">
+          <div class="n">3</div>
+          <h3>Her order page</h3>
+          <p>Where she follows her order. A switcher at the top shows each of its six states, from waiting for photos to the proof, a redo and her files.</p>
+          <span class="go">Open her order page</span>
+        </a>
+        <a class="p-step" href="gift.html">
+          <div class="n">4</div>
+          <h3>The gift</h3>
+          <p>Buying a portrait for someone else, and the announcement she prints and wraps. The print button prints only the announcement, on one page.</p>
+          <span class="go">Open the gift page</span>
+        </a>
+        <a class="p-step" href="window.html">
+          <div class="n">5</div>
+          <h3>The window photo</h3>
+          <p>The two-minute lesson as a reading page, in Melanie's own wording. Open to anyone.</p>
+          <span class="go">Open the window lesson</span>
+        </a>
+        <a class="p-step" href="course.html">
+          <div class="n">6</div>
+          <h3>The mini course</h3>
+          <p>Four modules of video lessons for a signed-in buyer, the guide to download and a link to the app. A switcher shows the signed-out view.</p>
+          <span class="go">Open the mini course</span>
+        </a>
+      </div>
+
+      <h2 class="pt-maph" style="margin-top:64px">What Melanie sees</h2>
+      <div class="pt-map">
+        <a class="p-step" href="studio.html">
+          <div class="n">7</div>
+          <h3>Melanie's page</h3>
+          <p>Her private page, made for her iPad. It opens on what she has waiting and what needs her today, then every order. Tap a family to pick a photo, ask for a retake, add the final file or the print's tracking.</p>
+          <span class="go">Open Melanie's page</span>
+        </a>
+      </div>
+
+      <p class="pt-proto" style="margin-top:48px"><b>How to read it.</b> A small gold asterisk marks a sample price, count or date. A dashed box like this one is a note about the prototype and will not be on the site. The pictures are Melanie's own sample portraits, standing in for a family's photos.</p>
     </div>
-
-    <span class="p-tag" style="margin-top:44px">What Melanie sees</span>
-    <div class="pt-map">
-      <a class="p-step" href="studio.html">
-        <div class="n">7</div>
-        <h3>Melanie's page</h3>
-        <p>Her private page, made for her iPad. Every order, its state and the days left for the proof. Tap a family to pick a photo, ask for a retake or add the final file.</p>
-        <span class="go">Open studio.html</span>
-      </a>
-    </div>
-
-    <p class="pt-proto" style="margin-top:44px"><b>How to read it.</b> A small gold asterisk marks a sample price, count or date. A dashed box like this one is a note about the prototype and will not be on the site. No child's photograph is used anywhere: an empty gold frame or a plain tile stands in.</p>
   </div>
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="../index.html">Home</a><a href="order.html">Order</a><a href="gift.html">Give a portrait</a><a href="my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="window.html">The window photo</a><a href="course.html">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="studio.html">Melanie's page</a><a href="index.html" aria-current="page">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="../site.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>

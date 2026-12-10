@@ -6,85 +6,135 @@
 <title>Send your photos | Childhood Heirloom Portraiture (prototype)</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14213A">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>document.documentElement.className += ' js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="proto.css">
 </head>
 <body>
 <div class="pt-strip">Prototype. Nothing here takes an order or a payment.<a href="index.html">All pages</a></div>
 
-<header class="top" id="top">
+<header class="top site-top" id="top">
   <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
-    <span class="pt-mark" aria-hidden="true"></span>
+    <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="">
     <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
   </a>
-  <nav class="p-nav" aria-label="Main">
-    <a href="order.html">Order</a>
-    <a href="window.html">The window photo</a>
+  <nav class="snav" id="site-nav" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="order.html" aria-current="true">Order</a>
     <a href="gift.html">Give a portrait</a>
+    <a href="window.html">The window photo</a>
     <a href="course.html">Mini course</a>
     <a href="my-order.html">My order</a>
+    <a class="snav-quiet" href="studio.html">Melanie's page</a>
+    <a class="btn btn-ink snav-cta" href="order.html">Start my portrait</a>
   </nav>
-  <a class="btn btn-ink btn-small" href="order.html">Start my portrait</a>
+  <div class="top-end">
+    <a class="btn btn-ink btn-small top-cta" href="order.html">Start my portrait</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="menu-word">Menu</span></button>
+  </div>
 </header>
 
-<main class="pt-main">
-  <div class="wrap">
-    <div class="pt-head">
+<main>
+  <section class="pt-top pt-joy" id="joy">
+    <div class="pt-confetti" id="confetti" aria-hidden="true"></div>
+    <div class="wrap narrow center pt-joy-in">
+      <svg class="pt-seal" viewBox="0 0 200 200" width="140" height="140" role="img" aria-label="A gold seal: your order is in">
+        <defs>
+          <linearGradient id="seal-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f3e3b3"/>
+            <stop offset="0.38" stop-color="#c9a55a"/>
+            <stop offset="0.62" stop-color="#e6cf96"/>
+            <stop offset="1" stop-color="#a5813a"/>
+          </linearGradient>
+          <path id="seal-ring" d="M100 100 m-69 0 a69 69 0 1 1 138 0 a69 69 0 1 1 -138 0"/>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="url(#seal-gold)"/>
+        <circle cx="100" cy="100" r="95" fill="none" stroke="#c9a55a" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9.32"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#fffaf0" stroke-opacity="0.75" stroke-width="1"/>
+        <circle cx="100" cy="100" r="54" fill="none" stroke="#fffaf0" stroke-opacity="0.75" stroke-width="1"/>
+        <text font-family="Outfit, Arial, sans-serif" font-size="11.5" font-weight="500" letter-spacing="3" fill="#fffaf0"><textPath href="#seal-ring" textLength="425" lengthAdjust="spacing">CHILDHOOD · HEIRLOOM · PORTRAITURE ·</textPath></text>
+        <path class="pt-seal-tick" d="M78 101 l15 15 l31 -33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <h1>Thank you. Now the <em>fun part.</em></h1>
+      <div class="orn pt-joy-orn" aria-hidden="true"><i></i></div>
       <p class="p-lede">I can't wait to see your little one. Send me up to five<sup class="ast">*</sup> photos and I'll choose the one that will make the best portrait.</p>
+      <p class="pt-paid">Your order is in. A note with a link back to this page is on its way to your email.</p>
     </div>
+  </section>
 
-    <div class="pt-two">
-      <div>
-        <label class="pt-drop" id="drop" for="files">
-          <h2>Add your photos</h2>
-          <p>Up to five<sup class="ast">*</sup>. Phone photos are perfect.</p>
-          <span class="btn btn-line">Choose photos</span>
-          <input id="files" type="file" accept="image/*" multiple>
-        </label>
+  <div class="pt-main">
+    <div class="wrap">
+      <div class="pt-two">
+        <div>
+          <label class="pt-drop" id="drop" for="files">
+            <span class="pt-drop-art" aria-hidden="true"><span></span><span></span><span></span></span>
+            <h2>Add your photos</h2>
+            <p>Up to five<sup class="ast">*</sup>. Phone photos are perfect.</p>
+            <span class="btn btn-line">Choose photos</span>
+            <input id="files" type="file" accept="image/*" multiple>
+          </label>
 
-        <ul class="pt-tiles" id="tiles" aria-label="Photos you have added"></ul>
-        <p class="pt-count-line" id="count" aria-live="polite">No photos added yet.</p>
-        <p class="pt-say" id="say" role="status" hidden></p>
+          <ul class="pt-tiles" id="tiles" aria-label="Photos you have added"></ul>
+          <p class="pt-count-line" id="count" aria-live="polite">No photos added yet.</p>
+          <p class="pt-say" id="say" role="status" hidden></p>
 
-        <div class="pt-actions">
-          <a class="btn btn-ink btn-big" id="send" href="my-order.html?state=photos">Send my photos</a>
+          <div class="pt-actions">
+            <a class="btn btn-ink btn-big" id="send" href="my-order.html?state=photos">Send my photos</a>
+          </div>
+          <p class="pt-hint">Your proof comes within 5 days<sup class="ast">*</sup> of your photos.</p>
+
+          <p class="pt-proto" style="margin-top:28px"><b>Prototype.</b> A file you choose here goes nowhere and is not shown, only its name. <button type="button" class="pt-textbtn" id="sample-files" style="font-size:inherit">Add three sample file names</button></p>
         </div>
-        <p class="pt-hint">Your proof comes within 5 days<sup class="ast">*</sup> of your photos.</p>
 
-        <p class="pt-proto" style="margin-top:28px"><b>Prototype.</b> A file you choose here goes nowhere and is not shown, only its name. <button type="button" class="pt-textbtn" id="sample-files" style="font-size:inherit">Add three sample file names</button></p>
+        <aside class="pt-aside" aria-labelledby="guide-h">
+          <h2 id="guide-h">The window photo</h2>
+          <p class="sub">Not sure you have one? Take it at a window. It takes two minutes.</p>
+          <ol class="pt-guide">
+            <li><span class="n">1</span><p>Turn your little one at a 45-degree angle to a well-lit window, about an arm's length away.</p></li>
+            <li><span class="n">2</span><p>Turn off the lamps and overhead lights.</p></li>
+            <li><span class="n">3</span><p>Hold your phone at eye level or just slightly above.</p></li>
+          </ol>
+          <p class="sub">A good photo is a clear one, in soft light, where I can see your little one's face. From the elbows up is ideal.</p>
+          <p class="sub"><a class="go-link" href="window.html">Read the two-minute window lesson</a></p>
+        </aside>
       </div>
 
-      <aside aria-labelledby="guide-h">
-        <h2 id="guide-h">The window photo</h2>
-        <p class="sub">Not sure you have one? Take it at a window. It takes two minutes.</p>
-        <ol class="pt-guide">
-          <li><span class="n">1</span><p>Turn your little one at a 45-degree angle to a well-lit window, about an arm's length away.</p></li>
-          <li><span class="n">2</span><p>Turn off the lamps and overhead lights.</p></li>
-          <li><span class="n">3</span><p>Hold your phone at eye level or just slightly above.</p></li>
-        </ol>
-        <p class="sub">A good photo is a clear one, in soft light, where I can see your little one's face. From the elbows up is ideal.</p>
-        <p class="sub"><a class="pt-link" href="window.html">Read the two-minute window lesson</a></p>
-      </aside>
-    </div>
-
-    <div class="pt-proto pt-proto-end">
-      <span><b>Prototype.</b> Next: <a href="my-order.html?state=photos">her order page</a>, with the photos in.</span>
-      <a href="index.html">All pages</a>
+      <div class="pt-proto pt-proto-end">
+        <span><b>Prototype.</b> The gold falls once when the page opens, as it will when she arrives from paying. Next: <a href="my-order.html?state=photos">her order page</a>, with the photos in.</span>
+        <a href="index.html">All pages</a>
+      </div>
     </div>
   </div>
 </main>
 
-<footer class="p-foot">
-  <span class="brand-script">Heirloom</span>
-  <p>Childhood Heirloom Portraiture</p>
-  <p>Photographers: my full heirloom portrait course is coming.</p>
-  <p>* Sample wording or figure, shown for approval. Not final.</p>
-  <p>© 2026 Childhood Heirloom Portraiture</p>
+<footer class="site-foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <a class="brand" href="../index.html" aria-label="Childhood Heirloom Portraiture, home">
+        <img class="brand-mark" src="../assets/icon-96.png" width="44" height="44" alt="" loading="lazy">
+        <span class="brand-words"><span class="brand-caps p-caps-top">Childhood</span><span class="brand-script">Heirloom</span><span class="brand-caps">Portraiture</span></span>
+      </a>
+      <p class="foot-line">Photographers: my full heirloom portrait course is coming.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      <div><p class="foot-h">Your portrait</p><a href="../index.html">Home</a><a href="order.html">Order</a><a href="gift.html">Give a portrait</a><a href="my-order.html">My order</a></div>
+      <div><p class="foot-h">Learn</p><a href="window.html">The window photo</a><a href="course.html">Mini course</a></div>
+      <div><p class="foot-h">For Melanie</p><a href="studio.html">Melanie's page</a><a href="index.html">Prototype map</a></div>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>* Sample wording or figure, shown for approval. Not final.</p>
+    <p>© 2026 Childhood Heirloom Portraiture</p>
+  </div>
 </footer>
+<script src="../site.js"></script>
 <script src="proto.js"></script>
 </body>
 </html>
